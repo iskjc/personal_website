@@ -12,7 +12,13 @@
             --muted:    #555555;
             --accent:   #2b5eb8;
             --rule:     #dddddd;
-            --nav-bg:   #f8f8f8;
+            --wash-blue: #c6e1fc;
+            --wash-violet: #ddd5fa;
+            --glass: rgb(255 255 255 / 65%);
+            --glass-edge: rgb(255 255 255 / 85%);
+            --glass-shade: rgb(51 78 122 / 16%);
+            --glass-shadow: rgb(43 69 112 / 12%);
+            --glass-hover: rgb(255 255 255 / 78%);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -22,7 +28,13 @@
                 --muted:  #aaaaaa;
                 --accent: #7aa2ff;
                 --rule:   #2e2e2e;
-                --nav-bg: #1a1a1a;
+                --wash-blue: #203f5d;
+                --wash-violet: #382d52;
+                --glass: rgb(25 29 39 / 67%);
+                --glass-edge: rgb(220 233 255 / 24%);
+                --glass-shade: rgb(0 0 0 / 44%);
+                --glass-shadow: rgb(0 0 0 / 27%);
+                --glass-hover: rgb(219 231 255 / 14%);
             }
         }
 
@@ -31,23 +43,42 @@
         body {
             margin: 0;
             font-family: "Georgia", "Times New Roman", serif;
-            background: var(--bg);
+            background:
+                radial-gradient(ellipse at 18% 29%, var(--wash-blue), transparent 58%) top / 100% 490px no-repeat,
+                radial-gradient(ellipse at 84% 16%, var(--wash-violet), transparent 54%) top / 100% 440px no-repeat,
+                var(--bg);
             color: var(--text);
             font-size: 16px;
             line-height: 1.75;
         }
 
+        .glass {
+            border-radius: 28px;
+            background: var(--glass);
+            box-shadow:
+                inset 0 1px 0 var(--glass-edge),
+                inset 1px 0 0 var(--glass-edge),
+                inset -1px -1px 0 var(--glass-shade),
+                inset 0 -3px 7px var(--glass-edge),
+                0 10px 30px var(--glass-shadow);
+            -webkit-backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3);
+            backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3) var(--refraction, );
+        }
+
         /* ── Nav ── */
         nav {
-            background: var(--nav-bg);
-            border-bottom: 1px solid var(--rule);
-            padding: 14px 0;
+            position: sticky;
+            top: 12px;
+            z-index: 1;
+            max-width: 780px;
+            margin: 14px auto 0;
+            padding: 0 24px;
         }
 
         nav .inner {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 0 24px;
+            --glass-blur: 8px;
+            min-height: 54px;
+            padding: 6px 9px 6px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -61,31 +92,48 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         }
 
+        nav .links {
+            display: flex;
+            gap: 2px;
+        }
+
         nav .links a {
-            margin-left: 22px;
+            padding: 5px 11px;
+            border-radius: 999px;
             font-size: 14px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
             color: var(--muted);
             text-decoration: none;
         }
 
-        nav .links a:hover {
+        nav .links a[aria-current="page"],
+        nav .links a:hover,
+        nav .links a:focus-visible {
             color: var(--accent);
+            background: var(--glass-hover);
+            box-shadow: inset 0 1px 0 var(--glass-edge), 0 2px 5px var(--glass-shadow);
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            nav .links a { transition: background-color 180ms ease, transform 180ms ease; }
+            nav .links a:hover { transform: scale(1.05); }
         }
 
         /* ── Main layout ── */
         main {
             max-width: 780px;
-            margin: 56px auto 80px;
+            margin: 38px auto 80px;
             padding: 0 24px;
         }
 
         /* ── Intro: photo + bio ── */
         .intro {
             display: flex;
-            gap: 40px;
+            gap: 28px;
             align-items: flex-start;
-            margin-bottom: 52px;
+            margin-bottom: 46px;
+            padding: 29px;
+            overflow-wrap: anywhere;
         }
 
         .intro img {
@@ -115,6 +163,8 @@
             text-decoration: none;
         }
 
+        .intro .bio .affil .cohort { white-space: nowrap; }
+
         .intro .bio .affil a:hover {
             text-decoration: underline;
         }
@@ -131,6 +181,9 @@
         }
 
         .intro .bio .contact-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
             margin-top: 16px;
             font-size: 14px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -215,12 +268,20 @@
 
         /* ── Mobile ── */
         @media (max-width: 600px) {
+            nav, main { padding-inline: 16px; }
+            nav .inner { padding-inline: 13px 6px; }
+            nav .links a { padding-inline: 8px; }
+            main { margin-top: 28px; }
+
             .intro {
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
                 gap: 20px;
+                padding: 22px 16px;
             }
+
+            .intro .bio .contact-line { justify-content: center; }
 
             .intro img {
                 margin-top: 0;
@@ -236,10 +297,10 @@
 <body>
 
 <nav>
-    <div class="inner">
+    <div class="inner glass" data-filter="nav-refraction">
         <a class="name" href="#">Ruijie Sun</a>
         <div class="links">
-            <a href="#">Home</a>
+            <a href="#" aria-current="page">Home</a>
             <a href="cv.html">CV</a>
             <a href="https://github.com/iskjc" target="_blank">GitHub</a>
         </div>
@@ -249,7 +310,7 @@
 <main>
 
     <!-- Intro -->
-    <div class="intro">
+    <div class="intro glass" data-filter="intro-refraction">
         <img src="iskjc2.jpg" alt="Ruijie Sun">
         <div class="bio">
             <h1>Ruijie Sun</h1>
@@ -257,7 +318,7 @@
                 B.Eng. Student &nbsp;·&nbsp;
                 <a href="https://cs.shu.edu.cn/" target="_blank">School of Computer Science</a>,
                 <a href="https://www.shu.edu.cn/" target="_blank">Shanghai University</a>
-                &nbsp;(Class of 2028)
+                <span class="cohort">(Class of 2028)</span>
             </div>
             <p>
                 I am an undergraduate student interested in <strong>Artificial Intelligence</strong>.
@@ -268,11 +329,8 @@
             </p>
             <div class="contact-line">
                 <a href="mailto:iskjcsun@gmail.com">iskjcsun@gmail.com</a>
-                &nbsp;·&nbsp;
                 <a href="mailto:15800897519@shu.edu.cn">15800897519@shu.edu.cn</a>
-                &nbsp;·&nbsp;
                 <a href="https://github.com/iskjc" target="_blank">GitHub</a>
-                &nbsp;·&nbsp;
                 <a href="cv.html">CV</a>
             </div>
         </div>
@@ -282,8 +340,15 @@
     <section>
         <h2>Research Interests</h2>
         <p>
-            Large Multimodal Models — currently exploring different directions.
+            Visual Language Models & Visual Understanding
         </p>
+        <p>
+            Reinforcement Learning
+        </p>
+        <p>
+            Agents
+        </p>
+
     </section>
 
     <!-- Education -->
@@ -306,7 +371,7 @@
             </p>
             <p>
                 Exchange Student in Computer Science<br>
-                Toronto, Canada &nbsp;·&nbsp; Sep 2026 – Jan 2027
+                Toronto, Canada &nbsp;·&nbsp; Sep 2026 – Dec 2026
             </p>
         </div>
     </section>
@@ -342,6 +407,65 @@
 <footer>
     Ruijie Sun &nbsp;·&nbsp; Shanghai University &nbsp;·&nbsp; Last updated April 2026
 </footer>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+        <filter id="nav-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="intro-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+<script>
+    // Chromium can refract a live backdrop. Other browsers use the CSS blur.
+    if (navigator.userAgentData && CSS.supports("backdrop-filter", "url(#nav-refraction)")) {
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        const observer = new ResizeObserver(entries => {
+            for (const { target } of entries) {
+                const width = canvas.width = target.offsetWidth;
+                const height = canvas.height = target.offsetHeight;
+                const radius = Math.min(parseFloat(getComputedStyle(target).borderTopLeftRadius), height / 2);
+                const rim = 15;
+                const image = context.createImageData(width, height);
+                const pixels = image.data;
+
+                // Red and green encode horizontal and vertical offsets toward the glass interior.
+                for (let y = 0; y < height; y++) {
+                    const dy = y + 0.5 - height / 2;
+                    for (let x = 0; x < width; x++) {
+                        const dx = x + 0.5 - width / 2;
+                        const edgeX = Math.max(0, Math.abs(dx) - (width / 2 - radius));
+                        const edgeY = Math.max(0, Math.abs(dy) - (height / 2 - radius));
+                        const distance = Math.hypot(edgeX, edgeY);
+                        const inset = radius - distance;
+                        const bend = inset < rim ? Math.min(1, 1 - inset / rim) ** 2 : 0;
+                        const offset = (y * width + x) * 4;
+                        pixels[offset] = bend ? 128 - 100 * bend * Math.sign(dx) * edgeX / distance : 128;
+                        pixels[offset + 1] = bend ? 128 - 100 * bend * Math.sign(dy) * edgeY / distance : 128;
+                        pixels[offset + 3] = 255;
+                    }
+                }
+
+                context.putImageData(image, 0, 0);
+                const filter = document.getElementById(target.dataset.filter);
+                const map = filter.querySelector("feImage");
+                map.setAttribute("width", width);
+                map.setAttribute("height", height);
+                map.setAttribute("href", canvas.toDataURL());
+                target.style.setProperty("--refraction", `url(#${filter.id})`);
+            }
+        });
+
+        document.querySelectorAll("[data-filter]").forEach(element => observer.observe(element));
+    }
+</script>
 
 </body>
 </html>
