@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruijie Sun</title>
+    <link rel="stylesheet" href="puzzles.css">
+    <script src="puzzles.js" defer></script>
 
     <style>
         :root {
@@ -131,7 +133,7 @@
             display: flex;
             gap: 28px;
             align-items: flex-start;
-            margin-bottom: 46px;
+            margin-bottom: 18px;
             padding: 29px;
             overflow-wrap: anywhere;
         }
@@ -336,6 +338,12 @@
         </div>
     </div>
 
+    <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
+        <span class="puzzle-launch-icon" aria-hidden="true">?</span>
+        <span>Bored? Try a lateral thinking puzzle.</span>
+        <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
+    </button>
+
     <!-- Research Interests -->
     <section>
         <h2>Research Interests</h2>
@@ -403,6 +411,40 @@
     </section>
 
 </main>
+
+<!-- Set data-api to the deployed Worker's /api/puzzles URL. -->
+<dialog class="puzzle-dialog glass" id="puzzle-dialog" aria-labelledby="puzzle-title" data-api="https://personal-lateral-puzzles.iskjc-puzzles.workers.dev/api/puzzles">
+    <header class="puzzle-header">
+        <div>
+            <h2 id="puzzle-title">Lateral Thinking Puzzles</h2>
+            <p>Ask yes/no questions to figure out what happened.</p>
+        </div>
+        <form method="dialog">
+            <button class="puzzle-close" type="submit" aria-label="Close puzzle" autofocus>×</button>
+        </form>
+    </header>
+
+    <div class="puzzle-chat" id="puzzle-chat" tabindex="0" aria-label="Puzzle and conversation">
+        <div class="puzzle-story" id="puzzle-story" hidden>
+            <h3 id="puzzle-story-title"></h3>
+            <p id="puzzle-story-text"></p>
+        </div>
+        <div class="puzzle-messages" id="puzzle-messages" role="log" aria-label="Conversation"></div>
+        <p class="puzzle-status" id="puzzle-status" role="status" hidden></p>
+    </div>
+
+    <div class="puzzle-footer">
+        <form class="puzzle-composer" id="puzzle-form">
+            <input id="puzzle-question" type="text" maxlength="400" aria-label="Your question"
+                   placeholder="Ask a yes/no question…" autocomplete="off" disabled required>
+            <button class="puzzle-send" id="puzzle-send" type="submit" disabled>Send</button>
+        </form>
+        <div class="puzzle-actions">
+            <button id="puzzle-solution" type="button" disabled>Reveal <code>/solution</code></button>
+            <button id="puzzle-next" type="button">New puzzle</button>
+        </div>
+    </div>
+</dialog>
 
 <footer>
     Ruijie Sun &nbsp;·&nbsp; Shanghai University &nbsp;·&nbsp; Last updated April 2026
