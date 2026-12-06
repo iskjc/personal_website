@@ -93,11 +93,11 @@ async function sendQuestion(message) {
         if (data.solution) {
             appendMessage("Solution", data.solution);
             solved = true;
-        } else if (data.answer) {
-            appendMessage("Host", data.answer);
-            history = [...history.slice(-3), { question: message, answer: data.answer }];
         } else {
-            appendMessage("Host", "Try one yes/no question about what happened.");
+            appendMessage("Host", data.answer ?? "That detail isn't specified in the story.");
+            if (data.answer === "Yes" || data.answer === "No") {
+                history = [...history.slice(-3), { question: message, answer: data.answer }];
+            }
         }
         questionInput.value = "";
         setStatus("");

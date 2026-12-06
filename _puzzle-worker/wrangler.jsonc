@@ -1,0 +1,13 @@
+{
+  "name": "personal-lateral-puzzles",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-06",
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "QUESTION_LIMIT",
+      "namespace_id": "154327",
+      "simple": { "limit": 12, "period": 60 }
+    }
+  ]
+}
