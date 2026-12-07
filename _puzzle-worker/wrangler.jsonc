@@ -11,6 +11,11 @@
       "name": "QUESTION_LIMIT",
       "namespace_id": "154327",
       "simple": { "limit": 12, "period": 60 }
+    },
+    {
+      "name": "SEARCH_LIMIT",
+      "namespace_id": "154328",
+      "simple": { "limit": 2, "period": 60 }
     }
   ]
 }

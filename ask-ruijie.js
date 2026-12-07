@@ -19,12 +19,20 @@ function showRuijieStatus(text) {
     ruijieChat.scrollTop = ruijieChat.scrollHeight;
 }
 
-function appendRuijieMessage(label, text, isUser = false) {
+function appendRuijieMessage(label, text, isUser = false, sources = []) {
     const message = document.createElement("p");
     const sender = document.createElement("strong");
     message.className = isUser ? "puzzle-message user" : "puzzle-message";
     sender.textContent = label;
     message.append(sender, text);
+    for (const [index, source] of sources.entries()) {
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.textContent = "[" + (index + 1) + "] " + source.title;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        message.append(document.createElement("br"), link);
+    }
     ruijieMessages.append(message);
 }
 
@@ -61,8 +69,12 @@ ruijieForm.addEventListener("submit", async event => {
         }
 
         appendRuijieMessage("You", question, true);
-        appendRuijieMessage("AI Ruijie", data.answer);
-        ruijieHistory = [...ruijieHistory.slice(-3), { question, answer: data.answer.slice(0, 1800) }];
+        if (Array.isArray(data.sources)) {
+            appendRuijieMessage("Web search", data.answer, false, data.sources);
+        } else {
+            appendRuijieMessage("AI Ruijie", data.answer);
+            ruijieHistory = [...ruijieHistory.slice(-3), { question, answer: data.answer.slice(0, 1800) }];
+        }
         ruijieStarters.hidden = true;
         ruijieInput.value = "";
         showRuijieStatus("");
