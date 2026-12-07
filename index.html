@@ -233,6 +233,11 @@
             text-decoration: underline;
         }
 
+        .project-item h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+        }
+
         /* ── Grade table ── */
         .grade-list {
             font-size: 15px;
@@ -364,6 +369,20 @@
             Agents
         </p>
 
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <article class="project-item">
+            <h3>LazyVLM</h3>
+            <p>
+                LazyVLM uses a lightweight halt gate and visual alignment to exit vision-language models
+                at earlier decoder layers, avoiding repeated vocabulary projections.
+                On POPE with LLaVA-1.5-7B, it delivered a 2.03× end-to-end speedup and raised accuracy
+                from 87.5% to 89.8% relative to full-depth inference.
+            </p>
+            <a href="https://iskjc.github.io/LazyVLM/">LazyVLM project page</a>
+        </article>
     </section>
 
     <!-- Education -->
