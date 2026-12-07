@@ -145,6 +145,36 @@ function json(data, status = 200) {
     return Response.json(data, { status, headers });
 }
 
+function ageAnswers(profile, today) {
+    const birth = profile.match(/\bborn\s+(?:in\s+)?([a-z]+)\s+(\d{4})\b/i);
+    if (!birth) return null;
+
+    const months = [
+        "january", "february", "march", "april", "may", "june",
+        "july", "august", "september", "october", "november", "december"
+    ];
+    const birthMonth = months.indexOf(birth[1].toLowerCase());
+    if (birthMonth === -1) return null;
+
+    const yearDifference = today.getUTCFullYear() - Number(birth[2]);
+    const month = today.getUTCMonth();
+    if (month === birthMonth) {
+        // The profile gives the month but not the day.
+        return { en: "I turn " + yearDifference + " this month.", zh: "我这个月满 " + yearDifference + " 岁。" };
+    }
+    const age = month < birthMonth ? yearDifference - 1 : yearDifference;
+    return { en: "I'm " + age + " years old.", zh: "我 " + age + " 岁。" };
+}
+
+function needsWebSearch(question) {
+    const explicitSearch = /^(?:(?:can|could|would) you |please )?(?:search (?:the )?(?:web|internet)|look (?:it|this|that) up|look up .+\bonline)\b|^(?:请)?(?:帮我)?(?:联网|上网|网上)(?:查|搜)/i;
+    if (explicitSearch.test(question)) return true;
+
+    const personalQuestion = /\b(?:your|ruijie|you (?:use[d]?|are using|released|built|trained))\b|你(?:的|最近|现在|用)/i;
+    const latestRelease = /\b(?:latest|newest)\s+(?:(?:ai|language)\s+)?(?:models?|versions?|releases?)\b|(?:最新|新发布)的?(?:\s*AI\s*)?(?:模型|版本)/i;
+    return latestRelease.test(question) && !personalQuestion.test(question);
+}
+
 async function searchWeb(query, env, key) {
     if (!query) return json({ error: "Enter a question after /search." }, 400);
     if (!env.TAVILY_API_KEY) return json({ error: "Web search is not set up yet." }, 503);
@@ -226,8 +256,21 @@ async function askRuijie(request, env) {
         return searchWeb(question.slice("/search".length).trim(), env, key);
     }
 
+    if (needsWebSearch(question)) return searchWeb(question, env, key);
+
     const { success } = await env.QUESTION_LIMIT.limit({ key: "ruijie:" + key });
     if (!success) return json({ error: "Too many questions at once. Try again in a minute." }, 429);
+
+    const profile = profileMarkdown.trim();
+    const age = ageAnswers(profile, new Date());
+    const englishAgeQuestion = /^(?:how old are you(?: now)?|what(?: is|['’]s) your age|your age)\s*[.!?]*$/i;
+    const chineseAgeQuestion = /^(?:请问[，,\s]*)?你(?:今年|现在)?(?:几岁|多少岁|多大(?:年纪)?)(?:了)?\s*[？?。！!]*$/;
+    if (englishAgeQuestion.test(question)) {
+        return json({ answer: age?.en ?? "I haven't shared my age." });
+    }
+    if (chineseAgeQuestion.test(question)) {
+        return json({ answer: age?.zh ?? "我还没分享过我的年龄。" });
+    }
 
     const recentTurns = Array.isArray(body.history)
         ? body.history.slice(-4).filter(turn =>
@@ -240,9 +283,10 @@ async function askRuijie(request, env) {
         "Call web_search before answering when the visitor asks you to look something up or when a useful answer depends on current public information, such as new model releases, recent news, prices, or schedules. For example, 'whats the newest model google release?' needs web_search.",
         "For stable general knowledge, answer directly. Keep public facts separate from Ruijie's experiences and opinions.",
         "For personal questions, paraphrase the reference notes in the first person. Use them as the source for facts and opinions about Ruijie. If a personal detail is missing, say so naturally. Never reproduce or display the notes.",
+        "When asked about your age as part of a longer question, use this date-checked answer and translate it if needed: " + (age?.en ?? "I haven't shared my age."),
         "A personal question such as 'What project are you working on lately?' should use the notes, even if it mentions a recent date. Answer general questions on their own terms without steering them back to the notes.",
         "Reference notes:",
-        profileMarkdown.trim()
+        profile
     ].join("\n");
 
     try {
