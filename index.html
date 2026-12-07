@@ -4,42 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruijie Sun</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch {}
+    </script>
     <link rel="stylesheet" href="puzzles.css">
     <script src="puzzles.js" defer></script>
     <script src="ask-ruijie.js?v=2" defer></script>
 
     <style>
         :root {
-            --bg:       #ffffff;
-            --text:     #1a1a1a;
-            --muted:    #555555;
-            --accent:   #2b5eb8;
-            --rule:     #dddddd;
-            --wash-blue: #c6e1fc;
-            --wash-violet: #ddd5fa;
-            --glass: rgb(255 255 255 / 65%);
-            --glass-edge: rgb(255 255 255 / 85%);
-            --glass-shade: rgb(51 78 122 / 16%);
-            --glass-shadow: rgb(43 69 112 / 12%);
-            --glass-hover: rgb(255 255 255 / 78%);
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #121212);
+            --text: light-dark(#1a1a1a, #e8e8e8);
+            --muted: light-dark(#555555, #aaaaaa);
+            --accent: light-dark(#2b5eb8, #7aa2ff);
+            --rule: light-dark(#dddddd, #2e2e2e);
+            --wash-blue: light-dark(#c6e1fc, #203f5d);
+            --wash-violet: light-dark(#ddd5fa, #382d52);
+            --glass: light-dark(rgb(255 255 255 / 65%), rgb(25 29 39 / 67%));
+            --glass-edge: light-dark(rgb(255 255 255 / 85%), rgb(220 233 255 / 24%));
+            --glass-shade: light-dark(rgb(51 78 122 / 16%), rgb(0 0 0 / 44%));
+            --glass-shadow: light-dark(rgb(43 69 112 / 12%), rgb(0 0 0 / 27%));
+            --glass-hover: light-dark(rgb(255 255 255 / 78%), rgb(219 231 255 / 14%));
+            --affil-link: light-dark(#4a7bb5, #82aee0);
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg:     #121212;
-                --text:   #e8e8e8;
-                --muted:  #aaaaaa;
-                --accent: #7aa2ff;
-                --rule:   #2e2e2e;
-                --wash-blue: #203f5d;
-                --wash-violet: #382d52;
-                --glass: rgb(25 29 39 / 67%);
-                --glass-edge: rgb(220 233 255 / 24%);
-                --glass-shade: rgb(0 0 0 / 44%);
-                --glass-shadow: rgb(0 0 0 / 27%);
-                --glass-hover: rgb(219 231 255 / 14%);
-            }
-        }
+        :root[data-theme="light"] { color-scheme: light; }
+        :root[data-theme="dark"] { color-scheme: dark; }
 
         * { box-sizing: border-box; }
 
@@ -97,6 +93,7 @@
 
         nav .links {
             display: flex;
+            align-items: center;
             gap: 2px;
         }
 
@@ -120,6 +117,50 @@
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             nav .links a { transition: background-color 180ms ease, transform 180ms ease; }
             nav .links a:hover { transform: scale(1.05); }
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            place-items: center;
+            flex: none;
+            width: 64px;
+            height: 34px;
+            margin-left: 6px;
+            padding: 0 3px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, var(--glass)), var(--glass-hover));
+            box-shadow: inset 0 1px 1px var(--glass-edge), inset 0 -2px 4px var(--glass-shade);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .theme-switch::before {
+            content: "";
+            position: absolute;
+            inset-block: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            border: 1px solid var(--glass-edge);
+            border-radius: inherit;
+            background: linear-gradient(150deg, var(--glass-edge), var(--glass-hover));
+            box-shadow: inset 0 1px 2px var(--glass-edge), 0 2px 6px var(--glass-shadow);
+        }
+
+        .theme-switch[aria-checked="false"]::before { transform: translateX(100%); }
+        .theme-switch svg { position: relative; }
+        .theme-switch[aria-checked="true"] .theme-moon { color: var(--accent); }
+        .theme-switch[aria-checked="false"] .theme-sun { color: #9a540e; }
+
+        .theme-switch:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .theme-switch::before { transition: transform 280ms cubic-bezier(.2, .8, .3, 1); }
         }
 
         /* ── Main layout ── */
@@ -162,7 +203,7 @@
         }
 
         .intro .bio .affil a {
-            color: #4a7bb5;
+            color: var(--affil-link);
             text-decoration: none;
         }
 
@@ -170,12 +211,6 @@
 
         .intro .bio .affil a:hover {
             text-decoration: underline;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .intro .bio .affil a {
-                color: #82aee0;
-            }
         }
 
         .intro .bio p {
@@ -370,6 +405,13 @@
                 gap: 2px;
             }
         }
+
+        @media (max-width: 400px) {
+            nav .inner { padding-inline: 10px 5px; }
+            nav .name { font-size: 15px; }
+            nav .links a { padding-inline: 5px; font-size: 13px; }
+            .theme-switch { width: 56px; margin-left: 3px; }
+        }
     </style>
 </head>
 <body>
@@ -381,6 +423,17 @@
             <a href="#" aria-current="page">Home</a>
             <a href="cv.html">CV</a>
             <a href="https://github.com/iskjc" target="_blank">GitHub</a>
+            <button id="theme-switch" class="theme-switch" type="button" role="switch"
+                    aria-label="Dark mode" aria-checked="false" title="Switch light or dark mode">
+                <svg class="theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                </svg>
+                <svg class="theme-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
         </div>
     </div>
 </nav>
@@ -614,6 +667,26 @@
     </defs>
 </svg>
 <script>
+    const themeSwitch = document.querySelector("#theme-switch");
+    const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function currentTheme() {
+        return document.documentElement.dataset.theme ?? (systemColorScheme.matches ? "dark" : "light");
+    }
+
+    function updateThemeSwitch() {
+        themeSwitch.setAttribute("aria-checked", String(currentTheme() === "dark"));
+    }
+
+    themeSwitch.addEventListener("click", () => {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        updateThemeSwitch();
+        try { localStorage.setItem("theme", theme); } catch {}
+    });
+    systemColorScheme.addEventListener("change", updateThemeSwitch);
+    updateThemeSwitch();
+
     // Chromium can refract a live backdrop. Other browsers use the CSS blur.
     if (navigator.userAgentData && CSS.supports("backdrop-filter", "url(#nav-refraction)")) {
         const canvas = document.createElement("canvas");
