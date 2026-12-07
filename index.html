@@ -234,8 +234,77 @@
         }
 
         .project-item h3 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .project-item h4,
+        .project-model h5,
+        .project-link {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .project-item h4,
+        .project-model h5 {
             margin: 0 0 4px;
-            font-size: 20px;
+        }
+
+        .project-points {
+            margin: 0 0 16px;
+            padding-inline-start: 1.15em;
+            font-size: 15px;
+        }
+
+        .project-points li + li { margin-top: 4px; }
+        .project-points li::marker { color: var(--accent); }
+
+        .project-results {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .project-model {
+            padding: 12px 14px;
+            border: 1px solid var(--rule);
+            border-radius: 14px;
+            background: var(--glass);
+        }
+
+        .project-model .project-points {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .project-item .project-note {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .project-link {
+            --glass-blur: 12px;
+            background-image: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .project-link:hover,
+        .project-link:focus-visible {
+            background-color: color-mix(in srgb, var(--accent) 10%, var(--glass-hover));
+            text-decoration: none;
+        }
+
+        .project-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         /* ── Grade table ── */
@@ -280,6 +349,7 @@
             nav .inner { padding-inline: 13px 6px; }
             nav .links a { padding-inline: 8px; }
             main { margin-top: 28px; }
+            .project-results { grid-template-columns: 1fr; }
 
             .intro {
                 flex-direction: column;
@@ -371,20 +441,6 @@
 
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <article class="project-item">
-            <h3>LazyVLM</h3>
-            <p>
-                LazyVLM uses a lightweight halt gate and visual alignment to exit vision-language models
-                at earlier decoder layers, avoiding repeated vocabulary projections.
-                On POPE with LLaVA-1.5-7B, it delivered a 2.03× end-to-end speedup and raised accuracy
-                from 87.5% to 89.8% relative to full-depth inference.
-            </p>
-            <a href="https://iskjc.github.io/LazyVLM/">LazyVLM project page</a>
-        </article>
-    </section>
-
     <!-- Education -->
     <section>
         <h2>Education</h2>
@@ -408,6 +464,43 @@
                 Toronto, Canada &nbsp;·&nbsp; Sep 2026 – Dec 2026
             </p>
         </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <article class="project-item">
+            <h3>1. LazyVLM</h3>
+            <h4>Method</h4>
+            <ul class="project-points">
+                <li>Train residual bottleneck exit heads with four-head visual cross-attention on frozen VLM backbones.</li>
+                <li>Gate early vocabulary projection on both a detached halt score and same-layer cosine similarity between text and pooled visual states.</li>
+                <li>Calibrate both thresholds per layer and disable exits with AUROC below 0.65.</li>
+            </ul>
+
+            <h4>Results</h4>
+            <div class="project-results">
+                <div class="project-model">
+                    <h5>Gemma-4-E2B-it</h5>
+                    <ul class="project-points">
+                        <li><strong>POPE</strong> · 64.0% fewer decoder FLOPs, +4.6 pp</li>
+                        <li><strong>MMBench</strong> · 42.5% fewer decoder FLOPs, unchanged accuracy</li>
+                        <li><strong>GQA</strong> · 49.6% fewer decoder FLOPs, −0.7 pp</li>
+                    </ul>
+                </div>
+                <div class="project-model">
+                    <h5>LLaVA-1.5-7B</h5>
+                    <ul class="project-points">
+                        <li><strong>POPE</strong> · 2.03× end-to-end speedup, +2.3 pp</li>
+                        <li><strong>MMBench</strong> · 39.8% fewer decoder FLOPs, +0.1 pp</li>
+                        <li><strong>GQA</strong> · 33.7% fewer decoder FLOPs, −0.4 pp</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="project-note">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
+            <a class="project-link glass" href="https://iskjc.github.io/LazyVLM/">
+                LazyVLM project page <span aria-hidden="true">↗</span>
+            </a>
+        </article>
     </section>
 
     <!-- Selected Coursework -->
