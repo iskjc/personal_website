@@ -3,6 +3,9 @@
   "main": "index.mjs",
   "compatibility_date": "2026-12-06",
   "ai": { "binding": "AI" },
+  "rules": [
+    { "type": "Text", "globs": ["**/profile.md"], "fallthrough": true }
+  ],
   "ratelimits": [
     {
       "name": "QUESTION_LIMIT",

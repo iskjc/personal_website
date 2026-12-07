@@ -25,10 +25,11 @@ function setStatus(text) {
 
 function setPending(value) {
     pending = value;
-    const canAsk = Boolean(puzzleId && !solved && !pending);
-    questionInput.disabled = !puzzleId || solved;
+    const canAsk = Boolean(puzzleId && !pending);
+    questionInput.disabled = !puzzleId;
     questionInput.readOnly = pending;
-    sendButton.disabled = solutionButton.disabled = !canAsk;
+    sendButton.disabled = !canAsk;
+    solutionButton.disabled = !canAsk || solved;
     nextButton.disabled = pending;
 }
 
@@ -78,7 +79,7 @@ async function newPuzzle() {
 }
 
 async function sendQuestion(message) {
-    if (!puzzleId || solved || pending || !message) return;
+    if (!puzzleId || pending || !message) return;
     const revealing = message.toLowerCase() === "/solution";
     setPending(true);
     setStatus(revealing ? "Revealing the answer…" : "Thinking…");
@@ -94,10 +95,9 @@ async function sendQuestion(message) {
             appendMessage("Solution", data.solution);
             solved = true;
         } else {
-            appendMessage("Host", data.answer ?? "That detail isn't specified in the story.");
-            if (data.answer === "Yes" || data.answer === "No") {
-                history = [...history.slice(-3), { question: message, answer: data.answer }];
-            }
+            const answer = data.answer ?? "That detail isn't specified in the story.";
+            appendMessage("Host", answer);
+            history = [...history.slice(-3), { question: message, answer: answer.slice(0, 800) }];
         }
         questionInput.value = "";
         setStatus("");
@@ -105,7 +105,7 @@ async function sendQuestion(message) {
         setStatus(error.message);
     } finally {
         setPending(false);
-        if (solved && puzzleDialog.open) nextButton.focus();
+        if (revealing && solved && puzzleDialog.open) nextButton.focus();
     }
 }
 

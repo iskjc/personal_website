@@ -6,6 +6,7 @@
     <title>Ruijie Sun</title>
     <link rel="stylesheet" href="puzzles.css">
     <script src="puzzles.js" defer></script>
+    <script src="ask-ruijie.js" defer></script>
 
     <style>
         :root {
@@ -338,11 +339,18 @@
         </div>
     </div>
 
-    <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
-        <span class="puzzle-launch-icon" aria-hidden="true">?</span>
-        <span>Bored? Try a lateral thinking puzzle.</span>
-        <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
-    </button>
+    <div class="home-interactions">
+        <button class="puzzle-launch glass" id="open-ruijie" type="button" aria-haspopup="dialog">
+            <img class="ruijie-launch-photo" src="iskjc2.jpg" alt="" width="32" height="32">
+            <span>Ask about me</span>
+            <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
+            <span class="puzzle-launch-icon" aria-hidden="true">?</span>
+            <span>Bored? Try a lateral thinking puzzle.</span>
+            <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
+        </button>
+    </div>
 
     <!-- Research Interests -->
     <section>
@@ -417,7 +425,7 @@
     <header class="puzzle-header">
         <div>
             <h2 id="puzzle-title">Lateral Thinking Puzzles</h2>
-            <p>Ask a yes/no question or guess what happened.</p>
+            <p>Solve the puzzle or ask about something else.</p>
         </div>
         <form method="dialog">
             <button class="puzzle-close" type="submit" aria-label="Close puzzle" autofocus>×</button>
@@ -443,6 +451,36 @@
             <button id="puzzle-solution" type="button" disabled>Reveal <code>/solution</code></button>
             <button id="puzzle-next" type="button">New puzzle</button>
         </div>
+    </div>
+</dialog>
+
+<dialog class="puzzle-dialog glass" id="ruijie-dialog" aria-labelledby="ruijie-title">
+    <header class="puzzle-header">
+        <div>
+            <h2 id="ruijie-title">Ask about me</h2>
+            <p>Answers based on my public profile.</p>
+        </div>
+        <form method="dialog">
+            <button class="puzzle-close" type="submit" aria-label="Close about me" autofocus>×</button>
+        </form>
+    </header>
+
+    <div class="puzzle-chat" id="ruijie-chat" tabindex="0" aria-label="Interview conversation">
+        <div class="ruijie-starters" id="ruijie-starters" aria-label="Suggested questions">
+            <button type="button">What are you exploring in AI?</button>
+            <button type="button">Which project best represents your work?</button>
+            <button type="button">What did you learn from your exchange at U of T?</button>
+        </div>
+        <div class="puzzle-messages" id="ruijie-messages" role="log" aria-label="Interview answers"></div>
+        <p class="puzzle-status" id="ruijie-status" role="status" hidden></p>
+    </div>
+
+    <div class="puzzle-footer">
+        <form class="puzzle-composer" id="ruijie-form">
+            <input id="ruijie-question" type="text" maxlength="600" aria-label="Your question for about me"
+                   placeholder="Ask about my work or experience…" autocomplete="off" required>
+            <button class="puzzle-send" id="ruijie-send" type="submit">Send</button>
+        </form>
     </div>
 </dialog>
 
