@@ -3,6 +3,7 @@
   "main": "index.mjs",
   "compatibility_date": "2026-12-06",
   "ai": { "binding": "AI" },
+  "assets": { "directory": ".." },
   "rules": [
     { "type": "Text", "globs": ["**/profile.md"], "fallthrough": true }
   ],
