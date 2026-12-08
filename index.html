@@ -368,30 +368,45 @@
             outline-offset: 2px;
         }
 
-        /* ── Grade table ── */
-        .grade-list {
-            font-size: 15px;
+        /* ── Technical expertise ── */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .expertise-card {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 18px;
+            border: 1px solid var(--rule);
+            border-radius: 16px;
+            background: var(--glass);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         }
 
-        .grade-list .row {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-            border-bottom: 1px solid var(--rule);
+        .expertise-card svg {
+            margin-bottom: 9px;
+            color: var(--accent);
         }
 
-        .grade-list .row:last-child {
-            border-bottom: none;
+        .expertise-card h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
         }
 
-        .grade-list .row .label {
+        .expertise-card p {
+            margin: 0 0 12px;
             color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
         }
 
-        .grade-list .row .val {
-            font-weight: 600;
-            color: var(--text);
+        .expertise-card .expertise-note {
+            margin: auto 0 0;
+            padding-top: 10px;
+            border-top: 1px solid var(--rule);
+            font-size: 13px;
         }
 
         /* ── Footer ── */
@@ -410,7 +425,7 @@
             nav .inner { padding-inline: 13px 6px; }
             nav .links a { padding-inline: 8px; }
             main { margin-top: 28px; }
-            .project-results { grid-template-columns: 1fr; }
+            .project-results, .expertise-grid { grid-template-columns: 1fr; }
 
             .intro {
                 flex-direction: column;
@@ -424,11 +439,6 @@
 
             .intro img {
                 margin-top: 0;
-            }
-
-            .grade-list .row {
-                flex-direction: column;
-                gap: 2px;
             }
         }
 
@@ -529,13 +539,13 @@
     <section>
         <h2 data-zh="研究兴趣">Research Interests</h2>
         <p data-zh="视觉语言模型与视觉理解">
-            Visual Language Models & Visual Understanding
+            Visual-Language Models & Visual Understanding
         </p>
         <p data-zh="强化学习">
             Reinforcement Learning
         </p>
         <p data-zh="智能体构建 & 应用">
-            Agents
+            Agentic AI
         </p>
 
     </section>
@@ -601,13 +611,46 @@
         </article>
     </section>
 
-    <!-- Selected Coursework -->
-    <section>
-        <h2 data-zh="部分课程">Selected Coursework</h2>
-        <div class="grade-list">
-            <div class="row"><span class="label" data-zh="微积分 I / II / III">Calculus I / II / III</span><span class="val">90 / 88 / 93</span></div>
-            <div class="row"><span class="label" data-zh="线性代数">Linear Algebra</span><span class="val">96</span></div>
-            <div class="row"><span class="label" data-zh="概率论与数理统计">Probability Theory &amp; Statistics</span><span class="val">92</span></div>
+    <section id="technical-expertise" aria-labelledby="expertise-title">
+        <h2 id="expertise-title" data-zh="技术方向">Technical Expertise</h2>
+        <p data-zh="我正在学习、动手实现和实验的方向。">What I study, implement, and experiment with.</p>
+        <div class="expertise-grid">
+            <article class="expertise-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 4v5h-5M4 20v-5h5M4 10a8 8 0 0 1 13.3-4.1L20 9M4 15l2.7 3.1A8 8 0 0 0 20 14"/>
+                </svg>
+                <h3 data-zh="强化学习">Reinforcement Learning</h3>
+                <p data-zh="PPO、GRPO、策略优化、KL 正则化">PPO, GRPO, policy optimization, KL regularization</p>
+                <p class="expertise-note" data-zh="大语言模型后训练实验">LLM post-training experiments</p>
+            </article>
+            <article class="expertise-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 3H4a1 1 0 0 0-1 1v3m14-4h3a1 1 0 0 1 1 1v3m0 10v3a1 1 0 0 1-1 1h-3M3 17v3a1 1 0 0 0 1 1h3M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z"/>
+                    <circle cx="12" cy="12" r="2"/>
+                </svg>
+                <h3 data-zh="多模态学习">Multimodal Learning</h3>
+                <p data-zh="视觉语言模型、ViT、CLIP、视觉指令微调">VLMs, ViT, CLIP, visual instruction tuning</p>
+                <p class="expertise-note" data-zh="研究与模型评估">Research &amp; model evaluation</p>
+            </article>
+            <article class="expertise-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="7" width="16" height="12" rx="4"/>
+                    <path d="M12 7V4m-3 9h.01m6 0h.01"/>
+                </svg>
+                <h3 data-zh="大模型智能体">LLM Agents</h3>
+                <p data-zh="工具调用、智能体循环、结构化生成">Tool calling, agent loops, structured generation</p>
+                <p class="expertise-note" data-zh="个人智能体实现">Personal agent implementations</p>
+            </article>
+            <article class="expertise-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="7" rx="2"/>
+                    <rect x="3" y="14" width="18" height="7" rx="2"/>
+                    <path d="M7 6.5h.01M7 17.5h.01"/>
+                </svg>
+                <h3 data-zh="AI 工程">AI Engineering</h3>
+                <p data-zh="PyTorch、vLLM、Hugging Face、多 GPU 推理">PyTorch, vLLM, Hugging Face, multi-GPU inference</p>
+                <p class="expertise-note" data-zh="训练与评估流程">Training &amp; evaluation pipelines</p>
+            </article>
         </div>
     </section>
 
@@ -615,7 +658,7 @@
     <section>
         <h2 data-zh="技能">Skills</h2>
         <p style="font-size:15px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
-            Python &nbsp;·&nbsp; PyTorch &nbsp;·&nbsp; <span data-zh="Linux 命令行">Linux cli</span> &nbsp;·&nbsp; Git &nbsp;·&nbsp; C/C++ &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; <span data-zh="OpenAI SDK">OpenAI sdk</span> &nbsp;·&nbsp; Vibe_Coding :)
+            Python &nbsp;·&nbsp; PyTorch &nbsp;·&nbsp; <span data-zh="Linux/Bash">Linux/Bash</span> &nbsp;·&nbsp; Git &nbsp;·&nbsp; C/C++ &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; <span data-zh="OpenAI API & SDK">OpenAI API & SDK</span> &nbsp;·&nbsp; Vibe_Coding :)
         </p>
     </section>
 
