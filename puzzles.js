@@ -13,6 +13,7 @@ const solutionButton = document.querySelector("#puzzle-solution");
 const nextButton = document.querySelector("#puzzle-next");
 
 let puzzleId;
+let currentPuzzle;
 let history = [];
 let solved = false;
 let pending = false;
@@ -33,42 +34,51 @@ function setPending(value) {
     nextButton.disabled = pending;
 }
 
-function appendMessage(label, text, isUser = false) {
+function appendMessage(label, labelZh, text, isUser = false) {
     const message = document.createElement("p");
     const sender = document.createElement("strong");
     message.className = isUser ? "puzzle-message user" : "puzzle-message";
-    sender.textContent = label;
+    siteLabel(sender, label, labelZh);
     message.append(sender, text);
     messageLog.append(message);
     puzzleChat.scrollTop = puzzleChat.scrollHeight;
 }
 
 async function fetchPuzzle(url, options) {
-    const response = await fetch(url, { ...options, signal: AbortSignal.timeout(30000) });
-    if (!response.headers.get("content-type")?.includes("application/json")) {
-        throw new Error("The puzzle server is unavailable. Please try again later.");
-    }
+    const unavailable = siteText("The puzzle server is unavailable. Please try again later.", "海龟汤服务暂时不可用，请稍后重试。");
+    const response = await fetch(url, { ...options, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    if (!response?.headers.get("content-type")?.includes("application/json")) throw new Error(unavailable);
 
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error ?? "The puzzle server is unavailable.");
+    if (!response.ok) throw new Error(data.error ?? unavailable);
     return data;
 }
 
+function updatePuzzleStory() {
+    if (!currentPuzzle) return;
+    const story = siteText(currentPuzzle, currentPuzzle.zh ?? currentPuzzle);
+    puzzleTitle.textContent = story.title;
+    puzzleText.textContent = story.prompt;
+}
+
+document.addEventListener("site-language-change", updatePuzzleStory);
+
 async function newPuzzle() {
     setPending(true);
-    setStatus("Finding a puzzle…");
+    setStatus(siteText("Finding a puzzle…", "正在抽题…"));
     try {
         const url = new URL(puzzleEndpoint);
+        url.searchParams.set("translations", "zh-CN");
+        url.searchParams.set("lang", siteLanguage());
         if (puzzleId) url.searchParams.set("previous", puzzleId);
-        const puzzle = await fetchPuzzle(url);
+        currentPuzzle = await fetchPuzzle(url);
 
-        puzzleId = puzzle.id;
+        puzzleId = currentPuzzle.id;
         history = [];
         solved = false;
         questionInput.value = "";
         messageLog.replaceChildren();
-        puzzleTitle.textContent = puzzle.title;
-        puzzleText.textContent = puzzle.prompt;
+        updatePuzzleStory();
         puzzleStory.hidden = false;
         setStatus("");
     } catch (error) {
@@ -82,21 +92,23 @@ async function sendQuestion(message) {
     if (!puzzleId || pending || !message) return;
     const revealing = message.toLowerCase() === "/solution";
     setPending(true);
-    setStatus(revealing ? "Revealing the answer…" : "Thinking…");
+    setStatus(revealing ? siteText("Revealing the answer…", "正在揭晓谜底…") : siteText("Thinking…", "思考中…"));
 
     try {
-        const data = await fetchPuzzle(puzzleEndpoint, {
+        const url = new URL(puzzleEndpoint);
+        url.searchParams.set("lang", siteLanguage());
+        const data = await fetchPuzzle(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id: puzzleId, message, history })
         });
-        appendMessage("You", message, true);
+        appendMessage("You", "你", message, true);
         if (data.solution) {
-            appendMessage("Solution", data.solution);
+            appendMessage("Solution", "谜底", data.solution);
             solved = true;
         } else {
-            const answer = data.answer ?? "That detail isn't specified in the story.";
-            appendMessage("Host", answer);
+            const answer = data.answer ?? siteText("That detail isn't specified in the story.", "题目没有交代这个细节。");
+            appendMessage("Host", "主持人", answer);
             history = [...history.slice(-3), { question: message, answer: answer.slice(0, 800) }];
         }
         questionInput.value = "";

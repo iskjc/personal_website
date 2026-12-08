@@ -13,8 +13,9 @@
         } catch {}
     </script>
     <link rel="stylesheet" href="puzzles.css">
-    <script src="puzzles.js" defer></script>
-    <script src="ask-ruijie.js?v=2" defer></script>
+    <script src="site-language.js" defer></script>
+    <script src="puzzles.js?v=2" defer></script>
+    <script src="ask-ruijie.js?v=3" defer></script>
 
     <style>
         :root {
@@ -51,6 +52,10 @@
             line-height: 1.75;
         }
 
+        :root[lang="zh-CN"] body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        }
+
         .glass {
             border-radius: 28px;
             background: var(--glass);
@@ -81,6 +86,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 6px;
         }
 
         nav .name {
@@ -95,6 +101,13 @@
             display: flex;
             align-items: center;
             gap: 2px;
+            margin-left: auto;
+        }
+
+        .nav-switches {
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
         nav .links a {
@@ -119,7 +132,7 @@
             nav .links a:hover { transform: scale(1.05); }
         }
 
-        .theme-switch {
+        .glass-switch {
             position: relative;
             display: inline-grid;
             grid-template-columns: 1fr 1fr;
@@ -127,7 +140,6 @@
             flex: none;
             width: 64px;
             height: 34px;
-            margin-left: 6px;
             padding: 0 3px;
             border: 1px solid var(--rule);
             border-radius: 999px;
@@ -137,7 +149,7 @@
             cursor: pointer;
         }
 
-        .theme-switch::before {
+        .glass-switch::before {
             content: "";
             position: absolute;
             inset-block: 3px;
@@ -149,18 +161,32 @@
             box-shadow: inset 0 1px 2px var(--glass-edge), 0 2px 6px var(--glass-shadow);
         }
 
-        .theme-switch[aria-checked="false"]::before { transform: translateX(100%); }
-        .theme-switch svg { position: relative; }
+        .theme-switch[aria-checked="false"]::before,
+        .language-switch[aria-checked="true"]::before { transform: translateX(100%); }
+
+        .glass-switch > * { position: relative; }
+        .language-switch {
+            font: 600 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .language-switch[aria-checked="false"] .language-en,
+        .language-switch[aria-checked="true"] .language-zh { color: var(--accent); }
+
+        .language-switch:hover {
+            box-shadow: inset 0 1px 2px var(--glass-edge), inset 0 -2px 4px var(--glass-shade),
+                0 2px 8px var(--glass-shadow);
+        }
+
         .theme-switch[aria-checked="true"] .theme-moon { color: var(--accent); }
         .theme-switch[aria-checked="false"] .theme-sun { color: #9a540e; }
 
-        .theme-switch:focus-visible {
+        .glass-switch:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .theme-switch::before { transition: transform 280ms cubic-bezier(.2, .8, .3, 1); }
+            .glass-switch::before { transition: transform 280ms cubic-bezier(.2, .8, .3, 1); }
         }
 
         /* ── Main layout ── */
@@ -406,11 +432,22 @@
             }
         }
 
-        @media (max-width: 400px) {
-            nav .inner { padding-inline: 10px 5px; }
-            nav .name { font-size: 15px; }
-            nav .links a { padding-inline: 5px; font-size: 13px; }
-            .theme-switch { width: 56px; margin-left: 3px; }
+        @media (max-width: 450px) {
+            nav .inner {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 4px;
+                padding: 7px 9px 5px 13px;
+            }
+
+            nav .links {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                margin-left: 0;
+            }
+
+            .nav-switches { grid-row: 1; grid-column: 2; }
+            .glass-switch { width: 57px; }
         }
     </style>
 </head>
@@ -420,11 +457,14 @@
     <div class="inner glass" data-filter="nav-refraction">
         <a class="name" href="#">Ruijie Sun</a>
         <div class="links">
-            <a href="#" aria-current="page">Home</a>
-            <a href="cv.html">CV</a>
+            <a href="#" aria-current="page" data-zh="主页">Home</a>
+            <a href="cv.html" data-zh="简历">CV</a>
             <a href="https://github.com/iskjc" target="_blank">GitHub</a>
-            <button id="theme-switch" class="theme-switch" type="button" role="switch"
-                    aria-label="Dark mode" aria-checked="false" title="Switch light or dark mode">
+        </div>
+        <div class="nav-switches">
+            <button id="theme-switch" class="glass-switch theme-switch" type="button" role="switch"
+                    aria-label="Dark mode" data-zh-aria-label="深色模式" aria-checked="false"
+                    title="Switch light or dark mode" data-zh-title="切换浅色或深色模式">
                 <svg class="theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
                 </svg>
@@ -433,6 +473,12 @@
                     <circle cx="12" cy="12" r="4"/>
                     <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
                 </svg>
+            </button>
+            <button id="language-switch" class="glass-switch language-switch" type="button" role="switch"
+                    aria-label="Simplified Chinese" data-zh-aria-label="简体中文" aria-checked="false"
+                    title="Switch language" data-zh-title="切换语言">
+                <span class="language-en" aria-hidden="true">EN</span>
+                <span class="language-zh" aria-hidden="true">中文</span>
             </button>
         </div>
     </div>
@@ -446,22 +492,22 @@
         <div class="bio">
             <h1>Ruijie Sun</h1>
             <div class="affil">
-                B.Eng. Student &nbsp;·&nbsp;
-                <a href="https://cs.shu.edu.cn/" target="_blank">School of Computer Science</a>,
-                <a href="https://www.shu.edu.cn/" target="_blank">Shanghai University</a>
-                <span class="cohort">(Class of 2028)</span>
+                <span data-zh="本科">B.Eng. Student</span> &nbsp;·&nbsp;
+                <a href="https://cs.shu.edu.cn/" target="_blank" data-zh="计算机学院">School of Computer Science</a>,
+                <a href="https://www.shu.edu.cn/" target="_blank" data-zh="上海大学">Shanghai University</a>
+                <span class="cohort" data-zh="（2028 届）">(Class of 2028)</span>
             </div>
             <p>
-                I am an undergraduate student interested in <strong>Artificial Intelligence</strong>.
-                I am currently exploring different research directions in AI.
+                <span data-zh="目前是一名本科生，对">I am an undergraduate student interested in </span><strong data-zh="AI的一些领域">Artificial Intelligence</strong><span data-zh="感兴趣，目前正在探索一些研究方向。">.
+                I am currently exploring different research directions in AI.</span>
             </p>
-            <p>
+            <p data-zh="上海 == 故乡">
                 Shanghai == my home.
             </p>
             <div class="contact-line">
                 <a href="mailto:iskjcsun@gmail.com">iskjcsun@gmail.com</a>
                 <a href="https://github.com/iskjc" target="_blank">GitHub</a>
-                <a href="cv.html">CV</a>
+                <a href="cv.html" data-zh="简历">CV</a>
             </div>
         </div>
     </div>
@@ -469,26 +515,26 @@
     <div class="home-interactions">
         <button class="puzzle-launch glass" id="open-ruijie" type="button" aria-haspopup="dialog">
             <img class="ruijie-launch-photo" src="iskjc2.jpg" alt="" width="32" height="32">
-            <span>Ask about me</span>
+            <span data-zh="关于我，欢迎提问">Ask about me</span>
             <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
         </button>
         <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
             <span class="puzzle-launch-icon" aria-hidden="true">?</span>
-            <span>Bored? Try a lateral thinking puzzle.</span>
+            <span data-zh="觉得无聊？来玩一局海龟汤">Bored? Try a lateral thinking puzzle.</span>
             <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
         </button>
     </div>
 
     <!-- Research Interests -->
     <section>
-        <h2>Research Interests</h2>
-        <p>
+        <h2 data-zh="研究兴趣">Research Interests</h2>
+        <p data-zh="视觉语言模型与视觉理解">
             Visual Language Models & Visual Understanding
         </p>
-        <p>
+        <p data-zh="强化学习">
             Reinforcement Learning
         </p>
-        <p>
+        <p data-zh="智能体构建 & 应用">
             Agents
         </p>
 
@@ -496,89 +542,88 @@
 
     <!-- Education -->
     <section>
-        <h2>Education</h2>
+        <h2 data-zh="教育经历">Education</h2>
 
         <div class="education-item">
             <p style="font-size: 20px; margin-bottom: 2px;">
-                <strong>Shanghai University</strong>
+                <strong data-zh="上海大学">Shanghai University</strong>
             </p>
             <p>
-                B.Eng. in Computer Science &amp; Technology<br>
-                Shanghai, China &nbsp;·&nbsp; 2024 – 2028
+                <span data-zh="计算机科学与技术 · 工学学士在读">B.Eng. in Computer Science &amp; Technology</span><br>
+                <span data-zh="中国上海 · 2024–2028">Shanghai, China &nbsp;·&nbsp; 2024 – 2028</span>
             </p>
         </div>
 
         <div class="education-item">
             <p style="font-size: 20px; margin-bottom: 2px;">
-                <strong>University of Toronto</strong>
+                <strong data-zh="多伦多大学">University of Toronto</strong>
             </p>
             <p>
-                Exchange Student in Computer Science<br>
-                Toronto, Canada &nbsp;·&nbsp; Sep 2026 – Dec 2026
+                <span data-zh="计算机学院交换生">Exchange Student in Computer Science</span><br>
+                <span data-zh="加拿大多伦多 · 2026 年 9 月至 12 月">Toronto, Canada &nbsp;·&nbsp; Sep 2026 – Dec 2026</span>
             </p>
         </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
+        <h2 id="projects-title" data-zh="项目">Projects</h2>
         <article class="project-item">
             <h3>1. LazyVLM</h3>
-            <h4>Method</h4>
+            <h4 data-zh="方法">Method</h4>
             <ul class="project-points">
-                <li>Train residual bottleneck exit heads with four-head visual cross-attention on frozen VLM backbones.</li>
-                <li>Gate early vocabulary projection on both a detached halt score and same-layer cosine similarity between text and pooled visual states.</li>
-                <li>Calibrate both thresholds per layer and disable exits with AUROC below 0.65.</li>
+                <li data-zh="冻结视觉语言模型主干，训练带有四头视觉交叉注意力的残差瓶颈退出头。">Train residual bottleneck exit heads with four-head visual cross-attention on frozen VLM backbones.</li>
+                <li data-zh="只有停止梯度的退出分数和同层文本与池化视觉状态的余弦相似度均达到阈值，才在该层执行词表投影。">Gate early vocabulary projection on both a detached halt score and same-layer cosine similarity between text and pooled visual states.</li>
             </ul>
 
-            <h4>Results</h4>
+            <h4 data-zh="实验结果">Results</h4>
             <div class="project-results">
                 <div class="project-model">
                     <h5>Gemma-4-E2B-it</h5>
                     <ul class="project-points">
-                        <li><strong>POPE</strong> · 64.0% fewer decoder FLOPs, +4.6 pp</li>
-                        <li><strong>MMBench</strong> · 42.5% fewer decoder FLOPs, unchanged accuracy</li>
-                        <li><strong>GQA</strong> · 49.6% fewer decoder FLOPs, −0.7 pp</li>
+                        <li><strong>POPE</strong> · <span data-zh="解码器 FLOPs 减少 64.0%，准确率提高 4.6 个百分点">64.0% fewer decoder FLOPs, +4.6 pp</span></li>
+                        <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 42.5%，准确率持平">42.5% fewer decoder FLOPs, unchanged accuracy</span></li>
+                        <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 49.6%，准确率下降 0.7 个百分点">49.6% fewer decoder FLOPs, −0.7 pp</span></li>
                     </ul>
                 </div>
                 <div class="project-model">
                     <h5>LLaVA-1.5-7B</h5>
                     <ul class="project-points">
-                        <li><strong>POPE</strong> · 2.03× end-to-end speedup, +2.3 pp</li>
-                        <li><strong>MMBench</strong> · 39.8% fewer decoder FLOPs, +0.1 pp</li>
-                        <li><strong>GQA</strong> · 33.7% fewer decoder FLOPs, −0.4 pp</li>
+                        <li><strong>POPE</strong> · <span data-zh="端到端加速 2.03 倍，准确率提高 2.3 个百分点">2.03× end-to-end speedup, +2.3 pp</span></li>
+                        <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 39.8%，准确率提高 0.1 个百分点">39.8% fewer decoder FLOPs, +0.1 pp</span></li>
+                        <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 33.7%，准确率下降 0.4 个百分点">33.7% fewer decoder FLOPs, −0.4 pp</span></li>
                     </ul>
                 </div>
             </div>
-            <p class="project-note">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
+            <p class="project-note" data-zh="以上为选定配置与全层推理的对比。准确率变化以百分点计。">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
             <a class="project-link glass" href="https://iskjc.github.io/LazyVLM/">
-                LazyVLM project page <span aria-hidden="true">↗</span>
+                <span data-zh="LazyVLM 项目主页">LazyVLM project page</span> <span aria-hidden="true">↗</span>
             </a>
         </article>
     </section>
 
     <!-- Selected Coursework -->
     <section>
-        <h2>Selected Coursework</h2>
+        <h2 data-zh="部分课程">Selected Coursework</h2>
         <div class="grade-list">
-            <div class="row"><span class="label">Calculus I / II / III</span><span class="val">90 / 88 / 93</span></div>
-            <div class="row"><span class="label">Linear Algebra</span><span class="val">96</span></div>
-            <div class="row"><span class="label">Probability Theory &amp; Statistics</span><span class="val">92</span></div>
+            <div class="row"><span class="label" data-zh="微积分 I / II / III">Calculus I / II / III</span><span class="val">90 / 88 / 93</span></div>
+            <div class="row"><span class="label" data-zh="线性代数">Linear Algebra</span><span class="val">96</span></div>
+            <div class="row"><span class="label" data-zh="概率论与数理统计">Probability Theory &amp; Statistics</span><span class="val">92</span></div>
         </div>
     </section>
 
     <!-- Skills -->
     <section>
-        <h2>Skills</h2>
+        <h2 data-zh="技能">Skills</h2>
         <p style="font-size:15px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
-            Python &nbsp;·&nbsp; PyTorch &nbsp;·&nbsp; Linux cli &nbsp;·&nbsp; Git &nbsp;·&nbsp; C/C++ &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; OpenAI sdk &nbsp;·&nbsp; Vibe_Coding :)
+            Python &nbsp;·&nbsp; PyTorch &nbsp;·&nbsp; <span data-zh="Linux 命令行">Linux cli</span> &nbsp;·&nbsp; Git &nbsp;·&nbsp; C/C++ &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; <span data-zh="OpenAI SDK">OpenAI sdk</span> &nbsp;·&nbsp; Vibe_Coding :)
         </p>
     </section>
 
     <!-- Links -->
     <section>
-        <h2>Misc</h2>
+        <h2 data-zh="其他">Misc</h2>
         <p>
-            <a href="link.html">really understand how to use ai to save myself...</a>
+            <a href="link.html" data-zh="真的明白了怎么用 AI 来拯救自己……">really understand how to use ai to save myself...</a>
         </p>
     </section>
 
@@ -588,32 +633,32 @@
 <dialog class="puzzle-dialog glass" id="puzzle-dialog" aria-labelledby="puzzle-title" data-api="https://personal-lateral-puzzles.iskjc-puzzles.workers.dev/api/puzzles">
     <header class="puzzle-header">
         <div>
-            <h2 id="puzzle-title">Lateral Thinking Puzzles</h2>
-            <p>Solve the puzzle or ask about something else.</p>
+            <h2 id="puzzle-title" data-zh="海龟汤">Lateral Thinking Puzzles</h2>
+            <p data-zh="可以猜谜、提问，也可以聊点别的。">Solve the puzzle or ask about something else.</p>
         </div>
         <form method="dialog">
-            <button class="puzzle-close" type="submit" aria-label="Close puzzle" autofocus>×</button>
+            <button class="puzzle-close" type="submit" aria-label="Close puzzle" data-zh-aria-label="关闭海龟汤" autofocus>×</button>
         </form>
     </header>
 
-    <div class="puzzle-chat" id="puzzle-chat" tabindex="0" aria-label="Puzzle and conversation">
+    <div class="puzzle-chat" id="puzzle-chat" tabindex="0" aria-label="Puzzle and conversation" data-zh-aria-label="题目与对话">
         <div class="puzzle-story" id="puzzle-story" hidden>
             <h3 id="puzzle-story-title"></h3>
             <p id="puzzle-story-text"></p>
         </div>
-        <div class="puzzle-messages" id="puzzle-messages" role="log" aria-label="Conversation"></div>
+        <div class="puzzle-messages" id="puzzle-messages" role="log" aria-label="Conversation" data-zh-aria-label="对话记录"></div>
         <p class="puzzle-status" id="puzzle-status" role="status" hidden></p>
     </div>
 
     <div class="puzzle-footer">
         <form class="puzzle-composer" id="puzzle-form">
-            <input id="puzzle-question" type="text" maxlength="400" aria-label="Your question"
-                   placeholder="Ask a question or make a guess…" autocomplete="off" disabled required>
-            <button class="puzzle-send" id="puzzle-send" type="submit" disabled>Send</button>
+            <input id="puzzle-question" type="text" maxlength="400" aria-label="Your question" data-zh-aria-label="你的问题"
+                   placeholder="Ask a question or make a guess…" data-zh-placeholder="提一个问题，或者猜猜发生了什么…" autocomplete="off" disabled required>
+            <button class="puzzle-send" id="puzzle-send" type="submit" disabled data-zh="发送">Send</button>
         </form>
         <div class="puzzle-actions">
-            <button id="puzzle-solution" type="button" disabled>Reveal <code>/solution</code></button>
-            <button id="puzzle-next" type="button">New puzzle</button>
+            <button id="puzzle-solution" type="button" disabled><span data-zh="揭晓">Reveal</span> <code>/solution</code></button>
+            <button id="puzzle-next" type="button" data-zh="换一题">New puzzle</button>
         </div>
     </div>
 </dialog>
@@ -621,34 +666,34 @@
 <dialog class="puzzle-dialog glass" id="ruijie-dialog" aria-labelledby="ruijie-title">
     <header class="puzzle-header">
         <div>
-            <h2 id="ruijie-title">Ask about me</h2>
-            <p>Ask anything about me (or anything else as well). Though it might take few seconds. </p>
+            <h2 id="ruijie-title" data-zh="关于我">Ask about me</h2>
+            <p data-zh="可以问关于我的问题，也可以聊别的。回复可能需要几秒钟。">Ask anything about me (or anything else as well). Though it might take few seconds. </p>
         </div>
         <form method="dialog">
-            <button class="puzzle-close" type="submit" aria-label="Close about me" autofocus>×</button>
+            <button class="puzzle-close" type="submit" aria-label="Close about me" data-zh-aria-label="关闭关于我的对话" autofocus>×</button>
         </form>
     </header>
 
-    <div class="puzzle-chat" id="ruijie-chat" tabindex="0" aria-label="Interview conversation">
-        <div class="ruijie-starters" id="ruijie-starters" aria-label="Suggested questions">
-            <button type="button">What are you exploring in AI?</button>
-            <button type="button">What courses did you take from your exchange at U of T?</button>
-            <button type="button">What do you do in your free time?</button>
+    <div class="puzzle-chat" id="ruijie-chat" tabindex="0" aria-label="Interview conversation" data-zh-aria-label="访谈对话">
+        <div class="ruijie-starters" id="ruijie-starters" aria-label="Suggested questions" data-zh-aria-label="推荐问题">
+            <button type="button" data-zh="你最近在探索哪些 AI 方向？">What are you exploring in AI?</button>
+            <button type="button" data-zh="你在多伦多大学交换期间修了哪些课？">What courses did you take from your exchange at U of T?</button>
+            <button type="button" data-zh="你空闲时间喜欢做什么？">What do you do in your free time?</button>
         </div>
-        <div class="puzzle-messages" id="ruijie-messages" role="log" aria-label="Interview answers"></div>
+        <div class="puzzle-messages" id="ruijie-messages" role="log" aria-label="Interview answers" data-zh-aria-label="访谈回答"></div>
         <p class="puzzle-status" id="ruijie-status" role="status" hidden></p>
     </div>
 
     <div class="puzzle-footer">
         <form class="puzzle-composer" id="ruijie-form">
-            <input id="ruijie-question" type="text" maxlength="600" aria-label="Your question for about me"
-                   placeholder="Ask a question…" autocomplete="off" required>
-            <button class="puzzle-send" id="ruijie-send" type="submit">Send</button>
+            <input id="ruijie-question" type="text" maxlength="600" aria-label="Your question for about me" data-zh-aria-label="想问我的问题"
+                   placeholder="Ask a question…" data-zh-placeholder="输入你的问题…" autocomplete="off" required>
+            <button class="puzzle-send" id="ruijie-send" type="submit" data-zh="发送">Send</button>
         </form>
     </div>
 </dialog>
 
-<footer>
+<footer data-zh="Ruijie Sun · 上海大学 · 更新于 2026 年 12 月">
     Ruijie Sun &nbsp;·&nbsp; Shanghai University &nbsp;·&nbsp; Last updated Dec 2026
 </footer>
 

@@ -19,11 +19,11 @@ function showRuijieStatus(text) {
     ruijieChat.scrollTop = ruijieChat.scrollHeight;
 }
 
-function appendRuijieMessage(label, text, isUser = false, sources = []) {
+function appendRuijieMessage(label, labelZh, text, isUser = false, sources = []) {
     const message = document.createElement("p");
     const sender = document.createElement("strong");
     message.className = isUser ? "puzzle-message user" : "puzzle-message";
-    sender.textContent = label;
+    siteLabel(sender, label, labelZh);
     message.append(sender, text);
     for (const [index, source] of sources.entries()) {
         const link = document.createElement("a");
@@ -54,25 +54,27 @@ ruijieForm.addEventListener("submit", async event => {
     ruijieInput.readOnly = true;
     ruijieSend.disabled = true;
     for (const button of ruijieStarterButtons) button.disabled = true;
-    showRuijieStatus("Thinking…");
+    showRuijieStatus(siteText("Thinking…", "思考中…"));
 
     try {
-        const response = await fetch(ruijieEndpoint, {
+        const url = new URL(ruijieEndpoint);
+        url.searchParams.set("lang", siteLanguage());
+        const unavailable = siteText("AI Ruijie is temporarily unavailable.", "AI Ruijie 暂时无法回答，请稍后重试。");
+        const response = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question, history: ruijieHistory }),
             signal: AbortSignal.timeout(30000)
-        });
+        }).catch(() => null);
+        if (!response) throw new Error(unavailable);
         const data = await response.json().catch(() => null);
-        if (!response.ok || !data?.answer) {
-            throw new Error(data?.error ?? "AI Ruijie is temporarily unavailable.");
-        }
+        if (!response.ok || !data?.answer) throw new Error(data?.error ?? unavailable);
 
-        appendRuijieMessage("You", question, true);
+        appendRuijieMessage("You", "你", question, true);
         if (Array.isArray(data.sources)) {
-            appendRuijieMessage("Web search", data.answer, false, data.sources);
+            appendRuijieMessage("Web search", "网页搜索", data.answer, false, data.sources);
         } else {
-            appendRuijieMessage("AI Ruijie", data.answer);
+            appendRuijieMessage("AI Ruijie", "AI Ruijie", data.answer);
             ruijieHistory = [...ruijieHistory.slice(-3), { question, answer: data.answer.slice(0, 1800) }];
         }
         ruijieStarters.hidden = true;
