@@ -198,24 +198,40 @@
 
         /* ── Intro: photo + bio ── */
         .intro {
-            display: flex;
-            gap: 28px;
-            align-items: flex-start;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-areas: "portrait heading" "portrait bio";
+            gap: 12px 26px;
+            align-items: start;
             margin-bottom: 18px;
             padding: 29px;
             overflow-wrap: anywhere;
         }
 
         .intro img {
+            grid-area: portrait;
             width: 130px;
             height: 130px;
             border-radius: 50%;
             object-fit: cover;
-            flex-shrink: 0;
             margin-top: 4px;
         }
 
-        .intro .bio h1 {
+        .intro-heading { grid-area: heading; }
+        .intro .bio { grid-area: bio; }
+
+        .intro .ask-launch {
+            width: fit-content;
+            min-height: 44px;
+            margin: 0;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .ask-launch code { color: var(--accent); }
+
+        .intro h1 {
             margin: 0 0 4px;
             font-size: 26px;
             font-weight: bold;
@@ -294,59 +310,75 @@
             text-decoration: underline;
         }
 
+        .project-item {
+            --paper-rule: light-dark(#c8cfc4, #454e45);
+            --paper-ink: light-dark(#28624b, #a1d2b4);
+            padding: clamp(18px, 4vw, 32px);
+            background: light-dark(#f7f6ee, #222823);
+            border-block: 1px solid var(--paper-rule);
+        }
+
+        .project-lead, .project-results {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: 24px;
+        }
+
         .project-item h3 {
-            margin: 0 0 10px;
-            font-size: 22px;
-        }
-
-        .project-item h4,
-        .project-model h5,
-        .project-link {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .project-item h4,
-        .project-model h5 {
-            margin: 0 0 4px;
+            margin: 0 0 12px;
+            font: 500 clamp(36px, 6vw, 54px)/1.1 Georgia, serif;
+            letter-spacing: -.045em;
         }
 
         .project-points {
-            margin: 0 0 16px;
-            padding-inline-start: 1.15em;
-            font-size: 15px;
-        }
-
-        .project-points li + li { margin-top: 4px; }
-        .project-points li::marker { color: var(--accent); }
-
-        .project-results {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin: 8px 0;
-        }
-
-        .project-model {
-            padding: 12px 14px;
-            border: 1px solid var(--rule);
-            border-radius: 14px;
-            background: var(--glass);
-        }
-
-        .project-model .project-points {
             margin: 0;
-            font-size: 14px;
+            padding-inline-start: 1.1em;
+            font-size: 15px;
+            line-height: 1.55;
         }
 
-        .project-item .project-note {
-            margin: 0 0 14px;
-            color: var(--muted);
-            font-size: 13px;
+        .project-points li + li { margin-top: 6px; }
+        .project-points li::marker { color: var(--paper-ink); }
+
+        .project-result {
+            padding-inline-start: 20px;
+            border-inline-start: 1px solid var(--paper-rule);
+        }
+
+        .project-result p { margin: 0; }
+        .project-result .project-context { color: var(--muted); font: 13px/1.6 ui-monospace, monospace; }
+        .project-result .project-number {
+            margin: 8px 0 0;
+            color: var(--paper-ink);
+            font: 500 clamp(44px, 6vw, 64px)/1.1 Georgia, serif;
+            letter-spacing: -.055em;
+        }
+        .project-result .project-baseline { margin-top: 6px; font-size: 14px; }
+
+        .project-item details {
+            margin: 20px 0 14px;
+            border-block: 1px solid var(--paper-rule);
+        }
+
+        .project-item summary {
+            padding: 10px 0;
+            color: var(--paper-ink);
+            cursor: pointer;
+        }
+
+        .project-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .project-model h4 { margin: 0 0 6px; }
+        .project-model .project-points { font-size: 14px; }
+        .project-item .project-note { margin: 12px 0; color: var(--muted); font-size: 13px; }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .project-link {
+            font: 600 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
             --glass-blur: 12px;
             background-image: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
             display: inline-flex;
@@ -425,19 +457,25 @@
             nav .inner { padding-inline: 13px 6px; }
             nav .links a { padding-inline: 8px; }
             main { margin-top: 28px; }
-            .project-results, .expertise-grid { grid-template-columns: 1fr; }
+            .project-lead, .project-results, .expertise-grid { grid-template-columns: 1fr; }
+            .project-result { border-inline-start: 0; border-top: 1px solid var(--paper-rule); padding: 14px 0 0; }
 
             .intro {
-                flex-direction: column;
+                grid-template-areas: "portrait heading" "bio bio";
+                grid-template-columns: minmax(84px, .85fr) minmax(0, 1.15fr);
                 align-items: center;
-                text-align: center;
-                gap: 20px;
+                gap: 16px;
                 padding: 22px 16px;
             }
 
+            .intro .bio { text-align: center; }
             .intro .bio .contact-line { justify-content: center; }
+            .intro-heading { justify-self: start; }
 
             .intro img {
+                justify-self: end;
+                width: 84px;
+                height: 84px;
                 margin-top: 0;
             }
         }
@@ -499,18 +537,20 @@
     <!-- Intro -->
     <div class="intro glass" data-filter="intro-refraction">
         <img src="iskjc2.jpg" alt="Ruijie Sun">
-        <div class="bio">
+        <div class="intro-heading">
             <h1>Ruijie Sun</h1>
+            <button class="ask-launch puzzle-launch glass" id="open-ruijie" type="button" aria-haspopup="dialog" aria-controls="ruijie-dialog">
+                <code aria-hidden="true">&gt;_</code><span data-zh="问问我">Ask me</span>
+            </button>
+        </div>
+        <div class="bio">
             <div class="affil">
                 <span data-zh="本科">B.Eng. Student</span> &nbsp;·&nbsp;
                 <a href="https://cs.shu.edu.cn/" target="_blank" data-zh="计算机学院">School of Computer Science</a>,
                 <a href="https://www.shu.edu.cn/" target="_blank" data-zh="上海大学">Shanghai University</a>
                 <span class="cohort" data-zh="（2028 届）">(Class of 2028)</span>
             </div>
-            <p>
-                <span data-zh="目前是一名本科生，对">I am an undergraduate student interested in </span><strong data-zh="AI的一些领域">Artificial Intelligence</strong><span data-zh="感兴趣，目前正在探索一些研究方向。">.
-                I am currently exploring different research directions in AI.</span>
-            </p>
+            <p data-zh="我喜欢写代码、做实验，研究模型怎样理解图像、从反馈中学习，以及如何调用工具解决问题。">I write code and run experiments to understand how models interpret images, learn from feedback, and use tools to solve problems.</p>
             <p data-zh="上海 == 故乡">
                 Shanghai == my home.
             </p>
@@ -522,18 +562,11 @@
         </div>
     </div>
 
-    <div class="home-interactions">
-        <button class="puzzle-launch glass" id="open-ruijie" type="button" aria-haspopup="dialog">
-            <img class="ruijie-launch-photo" src="iskjc2.jpg" alt="" width="32" height="32">
-            <span data-zh="关于我，欢迎提问">Ask about me</span>
-            <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
-            <span class="puzzle-launch-icon" aria-hidden="true">?</span>
-            <span data-zh="觉得无聊？来玩一局海龟汤">Bored? Try a lateral thinking puzzle.</span>
-            <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
-        </button>
-    </div>
+    <button class="puzzle-launch glass" id="open-puzzles" type="button" aria-haspopup="dialog">
+        <span class="puzzle-launch-icon" aria-hidden="true">?</span>
+        <span data-zh="觉得无聊？来玩一局海龟汤">Bored? Try a lateral thinking puzzle.</span>
+        <span class="puzzle-launch-arrow" aria-hidden="true">→</span>
+    </button>
 
     <!-- Research Interests -->
     <section>
@@ -578,36 +611,54 @@
     <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title" data-zh="项目">Projects</h2>
         <article class="project-item">
-            <h3>1. LazyVLM</h3>
-            <h4 data-zh="方法">Method</h4>
-            <ul class="project-points">
-                <li data-zh="冻结视觉语言模型主干，训练带有四头视觉交叉注意力的残差瓶颈退出头。">Train residual bottleneck exit heads with four-head visual cross-attention on frozen VLM backbones.</li>
-                <li data-zh="只有停止梯度的退出分数和同层文本与池化视觉状态的余弦相似度均达到阈值，才在该层执行词表投影。">Gate early vocabulary projection on both a detached halt score and same-layer cosine similarity between text and pooled visual states.</li>
-            </ul>
-
-            <h4 data-zh="实验结果">Results</h4>
-            <div class="project-results">
-                <div class="project-model">
-                    <h5>Gemma-4-E2B-it</h5>
+            <div class="project-lead">
+                <div>
+                    <h3>LazyVLM</h3>
                     <ul class="project-points">
-                        <li><strong>POPE</strong> · <span data-zh="解码器 FLOPs 减少 64.0%，准确率提高 4.6 个百分点">64.0% fewer decoder FLOPs, +4.6 pp</span></li>
-                        <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 42.5%，准确率持平">42.5% fewer decoder FLOPs, unchanged accuracy</span></li>
-                        <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 49.6%，准确率下降 0.7 个百分点">49.6% fewer decoder FLOPs, −0.7 pp</span></li>
+                        <li data-zh="冻结视觉语言模型主干，在中间层训练带四头视觉交叉注意力的残差瓶颈退出头。">We freeze the VLM backbone and train residual bottleneck exit heads with four-head visual cross-attention at intermediate layers.</li>
+                        <li data-zh="只有停止梯度的退出分数和同层文本与池化视觉状态的余弦相似度均达到阈值，模型才提前执行词表投影。">An exit head projects to the vocabulary only when both its detached halt score and the cosine similarity between text and pooled visual states meet their thresholds.</li>
                     </ul>
                 </div>
-                <div class="project-model">
-                    <h5>LLaVA-1.5-7B</h5>
-                    <ul class="project-points">
-                        <li><strong>POPE</strong> · <span data-zh="端到端加速 2.03 倍，准确率提高 2.3 个百分点">2.03× end-to-end speedup, +2.3 pp</span></li>
-                        <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 39.8%，准确率提高 0.1 个百分点">39.8% fewer decoder FLOPs, +0.1 pp</span></li>
-                        <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 33.7%，准确率下降 0.4 个百分点">33.7% fewer decoder FLOPs, −0.4 pp</span></li>
-                    </ul>
+                <div class="project-result">
+                    <p class="project-context">Gemma-4-E2B-it · POPE</p>
+                    <p class="project-number">−64.0%</p>
+                    <p data-zh="解码器 FLOPs">Decoder FLOPs</p>
+                    <p class="project-baseline" data-zh="相比全层推理，准确率提高 4.6 个百分点。">Accuracy rose by 4.6 percentage points compared with full-depth inference.</p>
                 </div>
             </div>
-            <p class="project-note" data-zh="以上为选定配置与全层推理的对比。准确率变化以百分点计。">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
-            <a class="project-link glass" href="https://iskjc.github.io/LazyVLM/">
-                <span data-zh="LazyVLM 项目主页">LazyVLM project page</span> <span aria-hidden="true">↗</span>
-            </a>
+            <details>
+                <summary data-zh="完整实验结果 · 2 个模型，3 个基准">All benchmark results · 2 models, 3 benchmarks</summary>
+                <div class="project-results">
+                    <div class="project-model">
+                        <h4>Gemma-4-E2B-it</h4>
+                        <ul class="project-points">
+                            <li><strong>POPE</strong> · <span data-zh="解码器 FLOPs 减少 64.0%，准确率提高 4.6 个百分点">64.0% fewer decoder FLOPs, +4.6 pp</span></li>
+                            <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 42.5%，准确率持平">42.5% fewer decoder FLOPs, unchanged accuracy</span></li>
+                            <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 49.6%，准确率下降 0.7 个百分点">49.6% fewer decoder FLOPs, −0.7 pp</span></li>
+                        </ul>
+                    </div>
+                    <div class="project-model">
+                        <h4>LLaVA-1.5-7B</h4>
+                        <ul class="project-points">
+                            <li><strong>POPE</strong> · <span data-zh="端到端加速 2.03 倍，准确率提高 2.3 个百分点">2.03× end-to-end speedup, +2.3 pp</span></li>
+                            <li><strong>MMBench</strong> · <span data-zh="解码器 FLOPs 减少 39.8%，准确率提高 0.1 个百分点">39.8% fewer decoder FLOPs, +0.1 pp</span></li>
+                            <li><strong>GQA</strong> · <span data-zh="解码器 FLOPs 减少 33.7%，准确率下降 0.4 个百分点">33.7% fewer decoder FLOPs, −0.4 pp</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="project-note" data-zh="以上为选定配置与全层推理的对比。准确率变化以百分点计。">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
+            </details>
+            <div class="project-links">
+                <a class="project-link glass" href="https://iskjc.github.io/LazyVLM/" target="_blank">
+                    <span data-zh="LazyVLM 项目主页">LazyVLM project page</span> <span aria-hidden="true">↗</span>
+                </a>
+                <a class="project-link glass" href="https://github.com/iskjc/LazyVLM" target="_blank">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3-.405c1.02.005 2.045.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.29 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span data-zh="GitHub 代码仓库">GitHub repository</span> <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </article>
     </section>
 
@@ -629,7 +680,7 @@
                     <circle cx="12" cy="12" r="2"/>
                 </svg>
                 <h3 data-zh="多模态学习">Multimodal Learning</h3>
-                <p data-zh="视觉语言模型、ViT、CLIP、视觉指令微调">VLMs, ViT, CLIP, visual instruction tuning</p>
+                <p data-zh="视觉语言模型、ViT、CLIP">VLMs, ViT, CLIP</p>
                 <p class="expertise-note" data-zh="研究与模型评估">Research &amp; model evaluation</p>
             </article>
             <article class="expertise-card">
@@ -709,7 +760,7 @@
 <dialog class="puzzle-dialog glass" id="ruijie-dialog" aria-labelledby="ruijie-title">
     <header class="puzzle-header">
         <div>
-            <h2 id="ruijie-title" data-zh="关于我">Ask about me</h2>
+            <h2 id="ruijie-title" data-zh="问问我">Ask me</h2>
             <p data-zh="可以问关于我的问题，也可以聊别的。回复可能需要几秒钟。">Ask anything about me (or anything else as well). Though it might take few seconds. </p>
         </div>
         <form method="dialog">

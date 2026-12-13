@@ -2,47 +2,433 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>easter egg</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easter Egg · Ruijie Sun</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch {}
+    </script>
+    <script src="site-language.js" defer></script>
+
     <style>
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #121212);
+            --text: light-dark(#1a1a1a, #e8e8e8);
+            --muted: light-dark(#555555, #aaaaaa);
+            --accent: light-dark(#2b5eb8, #7aa2ff);
+            --rule: light-dark(#dddddd, #2e2e2e);
+            --wash-blue: light-dark(#c6e1fc, #203f5d);
+            --wash-violet: light-dark(#ddd5fa, #382d52);
+            --glass: light-dark(rgb(255 255 255 / 65%), rgb(25 29 39 / 67%));
+            --glass-edge: light-dark(rgb(255 255 255 / 85%), rgb(220 233 255 / 24%));
+            --glass-shade: light-dark(rgb(51 78 122 / 16%), rgb(0 0 0 / 44%));
+            --glass-shadow: light-dark(rgb(43 69 112 / 12%), rgb(0 0 0 / 27%));
+            --glass-hover: light-dark(rgb(255 255 255 / 78%), rgb(219 231 255 / 14%));
+        }
+
+        :root[data-theme="light"] { color-scheme: light; }
+        :root[data-theme="dark"] { color-scheme: dark; }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: "微软雅黑", sans-serif; /* 设置字体 */
-            background-color: #f4f4f4; /* 页面背景颜色 */
             margin: 0;
-            height: 100vh; /* 视口高度 */
+            min-height: 100dvh;
             display: flex;
-            justify-content: center; /* 水平居中 */
-            align-items: center;     /* 垂直居中 */
+            flex-direction: column;
+            font-family: "Georgia", "Times New Roman", serif;
+            background:
+                radial-gradient(ellipse at 18% 29%, var(--wash-blue), transparent 58%) top / 100% 490px no-repeat,
+                radial-gradient(ellipse at 84% 16%, var(--wash-violet), transparent 54%) top / 100% 440px no-repeat,
+                var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.75;
         }
 
-        .card {
-            background: white;
-            padding: 30px 40px;
-            width: 1000px; /* 卡片宽度 */
-            border-radius: 12px; /* 圆角 */
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            text-align: center; /* 文字居中 */
+        :root[lang="zh-CN"] body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
         }
 
-        .card h1 {
-            color: #2c3e50; /* 标题颜色 */
-            font-size: 36px; /* 字体大小 */
-            margin-bottom: 20px;
+        .glass {
+            border-radius: 28px;
+            background: var(--glass);
+            box-shadow:
+                inset 0 1px 0 var(--glass-edge),
+                inset 1px 0 0 var(--glass-edge),
+                inset -1px -1px 0 var(--glass-shade),
+                inset 0 -3px 7px var(--glass-edge),
+                0 10px 30px var(--glass-shadow);
+            -webkit-backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3);
+            backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3) var(--refraction, );
         }
 
-        .card p {
-            line-height: 1.8; /* 行距 */
-            color: #333; /* 字体颜色 */
-            font-size: 21px; /* 字体大小 */
-            margin: 10px 0;
+        /* ── Nav ── */
+        nav {
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            width: 100%;
+            max-width: 780px;
+            margin: 14px auto 0;
+            padding: 0 24px;
+        }
+
+        nav .inner {
+            --glass-blur: 8px;
+            min-height: 54px;
+            padding: 6px 9px 6px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav .name {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--text);
+            text-decoration: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        nav .links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-left: auto;
+        }
+
+        .nav-switches {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav .links a {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        nav .links a:hover,
+        nav .links a:focus-visible {
+            color: var(--accent);
+            background: var(--glass-hover);
+            box-shadow: inset 0 1px 0 var(--glass-edge), 0 2px 5px var(--glass-shadow);
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            nav .links a { transition: background-color 180ms ease, transform 180ms ease; }
+            nav .links a:hover { transform: scale(1.05); }
+        }
+
+        .glass-switch {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            place-items: center;
+            flex: none;
+            width: 64px;
+            height: 34px;
+            padding: 0 3px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, var(--glass)), var(--glass-hover));
+            box-shadow: inset 0 1px 1px var(--glass-edge), inset 0 -2px 4px var(--glass-shade);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .glass-switch::before {
+            content: "";
+            position: absolute;
+            inset-block: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            border: 1px solid var(--glass-edge);
+            border-radius: inherit;
+            background: linear-gradient(150deg, var(--glass-edge), var(--glass-hover));
+            box-shadow: inset 0 1px 2px var(--glass-edge), 0 2px 6px var(--glass-shadow);
+        }
+
+        .theme-switch[aria-checked="false"]::before,
+        .language-switch[aria-checked="true"]::before { transform: translateX(100%); }
+
+        .glass-switch > * { position: relative; }
+        .language-switch {
+            font: 600 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .language-switch[aria-checked="false"] .language-en,
+        .language-switch[aria-checked="true"] .language-zh { color: var(--accent); }
+
+        .language-switch:hover {
+            box-shadow: inset 0 1px 2px var(--glass-edge), inset 0 -2px 4px var(--glass-shade),
+                0 2px 8px var(--glass-shadow);
+        }
+
+        .theme-switch[aria-checked="true"] .theme-moon { color: var(--accent); }
+        .theme-switch[aria-checked="false"] .theme-sun { color: #9a540e; }
+
+        .glass-switch:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .glass-switch::before { transition: transform 280ms cubic-bezier(.2, .8, .3, 1); }
+        }
+
+        /* ── Main & Easter Egg Card ── */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .egg-card {
+            --glass-blur: 10px;
+            width: 100%;
+            padding: clamp(28px, 6vw, 48px);
+            text-align: center;
+        }
+
+        .egg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
+            color: var(--accent);
+            font: 600 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+            letter-spacing: 0.03em;
+        }
+
+        .egg-card h1 {
+            margin: 0 0 16px;
+            font-size: clamp(26px, 4.5vw, 34px);
+            line-height: 1.25;
+        }
+
+        .egg-card p {
+            max-width: 540px;
+            margin: 0 auto 10px;
+            font-size: 16.5px;
+            color: var(--muted);
+        }
+
+        .egg-card p.egg-hope {
+            color: var(--text);
+            margin-top: 14px;
+        }
+
+        .back-link {
+            --glass-blur: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            margin-top: 26px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            color: var(--accent);
+            text-decoration: none;
+            font: 600 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background-image: linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background-color: color-mix(in srgb, var(--accent) 10%, var(--glass-hover));
+            text-decoration: none;
+        }
+
+        .back-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid var(--rule);
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 600px) {
+            nav, main { padding-inline: 16px; }
+            nav .inner { padding-inline: 13px 6px; }
+            nav .links a { padding-inline: 8px; }
+        }
+
+        @media (max-width: 450px) {
+            nav .inner {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 4px;
+                padding: 7px 9px 5px 13px;
+            }
+
+            nav .links {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                margin-left: 0;
+            }
+
+            .nav-switches { grid-row: 1; grid-column: 2; }
+            .glass-switch { width: 57px; }
         }
     </style>
 </head>
 <body>
-<div class="card">
-    <h1>maybe an easter egg</h1>
-    <p> Then of course this website is written partially through the help of GPT.</p>
-    <p> Hope AI will benefit everyone.</p>
-</div>
+
+<nav>
+    <div class="inner glass" data-filter="nav-refraction">
+        <a class="name" href="index.html">Ruijie Sun</a>
+        <div class="links">
+            <a href="index.html" data-zh="主页">Home</a>
+            <a href="cv.html" data-zh="简历">CV</a>
+            <a href="https://github.com/iskjc" target="_blank">GitHub</a>
+        </div>
+        <div class="nav-switches">
+            <button id="theme-switch" class="glass-switch theme-switch" type="button" role="switch"
+                    aria-label="Dark mode" data-zh-aria-label="深色模式" aria-checked="false"
+                    title="Switch light or dark mode" data-zh-title="切换浅色或深色模式">
+                <svg class="theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                </svg>
+                <svg class="theme-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+            <button id="language-switch" class="glass-switch language-switch" type="button" role="switch"
+                    aria-label="Simplified Chinese" data-zh-aria-label="简体中文" aria-checked="false"
+                    title="Switch language" data-zh-title="切换语言">
+                <span class="language-en" aria-hidden="true">EN</span>
+                <span class="language-zh" aria-hidden="true">中文</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <article class="egg-card glass" data-filter="egg-refraction">
+        <div class="egg-badge">
+            <span aria-hidden="true">&gt;_</span>
+            <span data-zh="彩蛋">easter egg</span>
+        </div>
+        <h1 data-zh="也许是个彩蛋">maybe an easter egg</h1>
+        <p data-zh="当然，这个网站也是在 AI 的协助下一起写出来的。">Then of course this website is written partially through the help of GPT.</p>
+        <p class="egg-hope" data-zh="希望 AI 能让每一个人受益。">Hope AI will benefit everyone.</p>
+        <a class="back-link glass" href="index.html">
+            <span aria-hidden="true">←</span>
+            <span data-zh="返回主页">Back to Home</span>
+        </a>
+    </article>
+</main>
+
+<footer data-zh="Ruijie Sun · 上海大学 · 更新于 2026 年 12 月">
+    Ruijie Sun &nbsp;·&nbsp; Shanghai University &nbsp;·&nbsp; Last updated Dec 2026
+</footer>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+        <filter id="nav-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="egg-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+<script>
+    const themeSwitch = document.querySelector("#theme-switch");
+    const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function currentTheme() {
+        return document.documentElement.dataset.theme ?? (systemColorScheme.matches ? "dark" : "light");
+    }
+
+    function updateThemeSwitch() {
+        themeSwitch.setAttribute("aria-checked", String(currentTheme() === "dark"));
+    }
+
+    themeSwitch.addEventListener("click", () => {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        updateThemeSwitch();
+        try { localStorage.setItem("theme", theme); } catch {}
+    });
+    systemColorScheme.addEventListener("change", updateThemeSwitch);
+    updateThemeSwitch();
+
+    if (navigator.userAgentData && CSS.supports("backdrop-filter", "url(#nav-refraction)")) {
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        const observer = new ResizeObserver(entries => {
+            for (const { target } of entries) {
+                const width = canvas.width = target.offsetWidth;
+                const height = canvas.height = target.offsetHeight;
+                const radius = Math.min(parseFloat(getComputedStyle(target).borderTopLeftRadius), height / 2);
+                const rim = 15;
+                const image = context.createImageData(width, height);
+                const pixels = image.data;
+
+                for (let y = 0; y < height; y++) {
+                    const dy = y + 0.5 - height / 2;
+                    for (let x = 0; x < width; x++) {
+                        const dx = x + 0.5 - width / 2;
+                        const edgeX = Math.max(0, Math.abs(dx) - (width / 2 - radius));
+                        const edgeY = Math.max(0, Math.abs(dy) - (height / 2 - radius));
+                        const distance = Math.hypot(edgeX, edgeY);
+                        const inset = radius - distance;
+                        const bend = inset < rim ? Math.min(1, 1 - inset / rim) ** 2 : 0;
+                        const offset = (y * width + x) * 4;
+                        pixels[offset] = bend ? 128 - 100 * bend * Math.sign(dx) * edgeX / distance : 128;
+                        pixels[offset + 1] = bend ? 128 - 100 * bend * Math.sign(dy) * edgeY / distance : 128;
+                        pixels[offset + 3] = 255;
+                    }
+                }
+
+                context.putImageData(image, 0, 0);
+                const filter = document.getElementById(target.dataset.filter);
+                const map = filter.querySelector("feImage");
+                map.setAttribute("width", width);
+                map.setAttribute("height", height);
+                map.setAttribute("href", canvas.toDataURL());
+                target.style.setProperty("--refraction", `url(#${filter.id})`);
+            }
+        });
+
+        document.querySelectorAll("[data-filter]").forEach(element => observer.observe(element));
+    }
+</script>
+
 </body>
 </html>
-

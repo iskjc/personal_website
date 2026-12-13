@@ -3,435 +3,708 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curriculum Vitae | Ruijie Sun</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ===== CSS Variables ===== */
-        :root {
-            --bg-primary: #fafafa;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f5f5f7;
-            --text-primary: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --text-tertiary: #86868b;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --accent-color: #0071e3;
-            --accent-hover: #0077ed;
-            --gradient-start: #667eea;
-            --gradient-end: #764ba2;
-        }
-
-        /* ===== Dark Mode ===== */
-        [data-theme="dark"] {
-            --bg-primary: #000000;
-            --bg-secondary: #1c1c1e;
-            --bg-tertiary: #2c2c2e;
-            --text-primary: #f5f5f7;
-            --text-secondary: #a1a1a6;
-            --text-tertiary: #6e6e73;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent-color: #0a84ff;
-            --accent-hover: #409cff;
-            --gradient-start: #5e5ce6;
-            --gradient-end: #bf5af2;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) {
-                --bg-primary: #000000;
-                --bg-secondary: #1c1c1e;
-                --bg-tertiary: #2c2c2e;
-                --text-primary: #f5f5f7;
-                --text-secondary: #a1a1a6;
-                --text-tertiary: #6e6e73;
-                --border-color: rgba(255, 255, 255, 0.1);
-                --accent-color: #0a84ff;
-                --accent-hover: #409cff;
-                --gradient-start: #5e5ce6;
-                --gradient-end: #bf5af2;
+    <title>CV · Ruijie Sun</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
             }
+        } catch {}
+    </script>
+    <script src="site-language.js" defer></script>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #121212);
+            --text: light-dark(#1a1a1a, #e8e8e8);
+            --muted: light-dark(#555555, #aaaaaa);
+            --accent: light-dark(#2b5eb8, #7aa2ff);
+            --rule: light-dark(#dddddd, #2e2e2e);
+            --wash-blue: light-dark(#c6e1fc, #203f5d);
+            --wash-violet: light-dark(#ddd5fa, #382d52);
+            --glass: light-dark(rgb(255 255 255 / 65%), rgb(25 29 39 / 67%));
+            --glass-edge: light-dark(rgb(255 255 255 / 85%), rgb(220 233 255 / 24%));
+            --glass-shade: light-dark(rgb(51 78 122 / 16%), rgb(0 0 0 / 44%));
+            --glass-shadow: light-dark(rgb(43 69 112 / 12%), rgb(0 0 0 / 27%));
+            --glass-hover: light-dark(rgb(255 255 255 / 78%), rgb(219 231 255 / 14%));
         }
 
-        /* ===== Reset & Base ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        :root[data-theme="light"] { color-scheme: light; }
+        :root[data-theme="dark"] { color-scheme: dark; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 0;
+            font-family: "Georgia", "Times New Roman", serif;
+            background:
+                radial-gradient(ellipse at 18% 29%, var(--wash-blue), transparent 58%) top / 100% 490px no-repeat,
+                radial-gradient(ellipse at 84% 16%, var(--wash-violet), transparent 54%) top / 100% 440px no-repeat,
+                var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.7;
         }
 
-        /* ===== Navigation ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(250, 250, 250, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
+        :root[lang="zh-CN"] body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
         }
 
-        [data-theme="dark"] .navbar,
-        :root:not([data-theme="light"]) .navbar {
-            background: rgba(0, 0, 0, 0.8);
+        .glass {
+            border-radius: 28px;
+            background: var(--glass);
+            box-shadow:
+                inset 0 1px 0 var(--glass-edge),
+                inset 1px 0 0 var(--glass-edge),
+                inset -1px -1px 0 var(--glass-shade),
+                inset 0 -3px 7px var(--glass-edge),
+                0 10px 30px var(--glass-shadow);
+            -webkit-backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3);
+            backdrop-filter: blur(var(--glass-blur, 4px)) saturate(1.3) var(--refraction, );
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) .navbar {
-                background: rgba(0, 0, 0, 0.8);
-            }
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* ── Nav ── */
+        nav {
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            max-width: 780px;
+            margin: 14px auto 0;
             padding: 0 24px;
+        }
+
+        nav .inner {
+            --glass-blur: 8px;
+            min-height: 54px;
+            padding: 6px 9px 6px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 64px;
+            gap: 6px;
         }
 
-        .nav-logo {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--text-primary);
+        nav .name {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--text);
             text-decoration: none;
-            letter-spacing: -0.5px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         }
 
-        .nav-links {
+        nav .links {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 2px;
+            margin-left: auto;
         }
 
-        .btn {
+        .nav-switches {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav .links a {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        nav .links a[aria-current="page"],
+        nav .links a:hover,
+        nav .links a:focus-visible {
+            color: var(--accent);
+            background: var(--glass-hover);
+            box-shadow: inset 0 1px 0 var(--glass-edge), 0 2px 5px var(--glass-shadow);
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            nav .links a { transition: background-color 180ms ease, transform 180ms ease; }
+            nav .links a:hover { transform: scale(1.05); }
+        }
+
+        .glass-switch {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            place-items: center;
+            flex: none;
+            width: 64px;
+            height: 34px;
+            padding: 0 3px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, var(--glass)), var(--glass-hover));
+            box-shadow: inset 0 1px 1px var(--glass-edge), inset 0 -2px 4px var(--glass-shade);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .glass-switch::before {
+            content: "";
+            position: absolute;
+            inset-block: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            border: 1px solid var(--glass-edge);
+            border-radius: inherit;
+            background: linear-gradient(150deg, var(--glass-edge), var(--glass-hover));
+            box-shadow: inset 0 1px 2px var(--glass-edge), 0 2px 6px var(--glass-shadow);
+        }
+
+        .theme-switch[aria-checked="false"]::before,
+        .language-switch[aria-checked="true"]::before { transform: translateX(100%); }
+
+        .glass-switch > * { position: relative; }
+        .language-switch {
+            font: 600 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .language-switch[aria-checked="false"] .language-en,
+        .language-switch[aria-checked="true"] .language-zh { color: var(--accent); }
+
+        .language-switch:hover {
+            box-shadow: inset 0 1px 2px var(--glass-edge), inset 0 -2px 4px var(--glass-shade),
+                0 2px 8px var(--glass-shadow);
+        }
+
+        .theme-switch[aria-checked="true"] .theme-moon { color: var(--accent); }
+        .theme-switch[aria-checked="false"] .theme-sun { color: #9a540e; }
+
+        .glass-switch:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .glass-switch::before { transition: transform 280ms cubic-bezier(.2, .8, .3, 1); }
+        }
+
+        /* ── Main & CV layout ── */
+        main {
+            max-width: 780px;
+            margin: 34px auto 80px;
+            padding: 0 24px;
+        }
+
+        .cv-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .cv-toolbar-label {
+            margin: 0;
+            font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .cv-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            --glass-blur: 10px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
+            gap: 7px;
+            min-height: 40px;
+            padding: 6px 15px;
+            border: 0;
+            border-radius: 999px;
+            color: var(--text);
             text-decoration: none;
-            transition: all 0.2s ease;
+            font: 600 13.5px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
             cursor: pointer;
-            border: none;
+            background-image: linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
         }
 
-        .btn-primary {
-            background: var(--accent-color);
-            color: white;
+        .pill-btn svg {
+            color: var(--accent);
+            flex: none;
         }
 
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
+        .pill-btn:hover,
+        .pill-btn:focus-visible {
+            color: var(--accent);
+            background-color: color-mix(in srgb, var(--accent) 10%, var(--glass-hover));
+            text-decoration: none;
         }
 
-        .btn-secondary {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
+        .pill-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
-        .btn-secondary:hover {
-            background: var(--bg-tertiary);
-            transform: translateY(-2px);
+        .cv-sheet {
+            --glass-blur: 6px;
+            padding: clamp(24px, 5vw, 42px);
         }
 
-        .btn svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
+        .cv-header {
+            padding-bottom: 20px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--rule);
         }
 
-        .theme-toggle {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 8px;
+        .cv-header h1 {
+            margin: 0 0 6px;
+            font-size: clamp(28px, 4.5vw, 34px);
+            line-height: 1.2;
+        }
+
+        .cv-subtitle {
+            margin: 0 0 10px;
+            font-size: 14.5px;
+            color: var(--muted);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .cv-contacts {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s ease;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--muted);
         }
 
-        .theme-toggle:hover {
-            background: var(--bg-tertiary);
+        .cv-contacts a {
+            color: var(--accent);
+            text-decoration: none;
         }
 
-        .theme-toggle svg {
-            width: 20px;
-            height: 20px;
-            fill: var(--text-secondary);
-            transition: fill 0.2s ease;
+        .cv-contacts a:hover {
+            text-decoration: underline;
         }
 
-        /* ===== Main Content ===== */
-        .main {
-            padding: 100px 24px 60px;
-            max-width: 1000px;
-            margin: 0 auto;
+        .cv-section + .cv-section {
+            margin-top: 28px;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 48px;
-            animation: fadeInUp 0.6s ease-out;
+        .cv-section h2 {
+            font-size: 12.5px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0 0 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--rule);
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .cv-entry + .cv-entry {
+            margin-top: 18px;
         }
 
-        .header h1 {
-            font-size: 40px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-
-        .header p {
-            color: var(--text-secondary);
-            font-size: 16px;
-        }
-
-        /* ===== CV Container ===== */
-        .cv-container {
-            background: var(--bg-secondary);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            animation: fadeInUp 0.6s ease-out 0.1s both;
-        }
-
-        .cv-view {
-            padding: 40px;
+        .cv-entry-head {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            background: var(--bg-tertiary);
-        }
-
-        .cv-view img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease;
-        }
-
-        .cv-view img:hover {
-            transform: scale(1.02);
-        }
-
-        /* Dark mode image adjustment */
-        [data-theme="dark"] .cv-view img {
-            filter: brightness(0.9) contrast(1.1);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) .cv-view img {
-                filter: brightness(0.9) contrast(1.1);
-            }
-        }
-
-        /* ===== Download Section ===== */
-        .download-section {
-            padding: 24px 40px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            justify-content: center;
-            gap: 16px;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px 16px;
             flex-wrap: wrap;
         }
 
-        .download-btn {
+        .cv-entry-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .cv-entry-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .cv-entry-title a:hover {
+            color: var(--accent);
+        }
+
+        .cv-entry-title .ext-arrow {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .cv-entry-date {
+            font-size: 13.5px;
+            color: var(--muted);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            white-space: nowrap;
+        }
+
+        .cv-entry-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 16px;
+            flex-wrap: wrap;
+            margin-top: 1px;
+            font-size: 14.5px;
+            color: var(--muted);
+        }
+
+        .cv-entry-location {
+            font-size: 13.5px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .cv-entry-links {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            background: var(--bg-tertiary);
-            border-radius: 10px;
-            color: var(--text-primary);
+            gap: 8px;
+            font-size: 13.5px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .cv-entry-links a {
+            color: var(--accent);
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-            transition: all 0.2s ease;
         }
 
-        .download-btn:hover {
-            background: var(--accent-color);
-            color: white;
-            border-color: var(--accent-color);
-            transform: translateY(-2px);
+        .cv-entry-links a:hover {
+            text-decoration: underline;
         }
 
-        .download-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+        .cv-list {
+            margin: 7px 0 0;
+            padding-inline-start: 1.2em;
+            font-size: 14.5px;
+            line-height: 1.6;
         }
 
-        /* ===== Footer ===== */
-        .footer {
-            padding: 40px 24px;
+        .cv-list li + li {
+            margin-top: 4px;
+        }
+
+        .cv-list li::marker {
+            color: var(--accent);
+        }
+
+        .skills-dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            gap: 8px 18px;
+            font-size: 14.5px;
+            line-height: 1.55;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
+        .skills-dl dt {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skills-dl dd {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid var(--rule);
             text-align: center;
-            border-top: 1px solid var(--border-color);
-            margin-top: 40px;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         }
 
-        .footer p {
-            color: var(--text-tertiary);
-            font-size: 14px;
+        /* ── Mobile ── */
+        @media (max-width: 600px) {
+            nav, main { padding-inline: 16px; }
+            nav .inner { padding-inline: 13px 6px; }
+            nav .links a { padding-inline: 8px; }
+            main { margin-top: 24px; }
+            .skills-dl { grid-template-columns: 1fr; gap: 2px; }
+            .skills-dl dd { margin-bottom: 8px; }
         }
 
-        .footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s ease;
+        @media (max-width: 450px) {
+            nav .inner {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 4px;
+                padding: 7px 9px 5px 13px;
+            }
+
+            nav .links {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                margin-left: 0;
+            }
+
+            .nav-switches { grid-row: 1; grid-column: 2; }
+            .glass-switch { width: 57px; }
         }
 
-        .footer a:hover {
-            color: var(--accent-color);
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 768px) {
-            .main {
-                padding: 80px 16px 40px;
-            }
-
-            .header h1 {
-                font-size: 32px;
-            }
-
-            .cv-view {
-                padding: 20px;
-            }
-
-            .download-section {
-                padding: 20px;
-            }
-
-            .nav-links .btn span {
-                display: none;
-            }
-
-            .nav-links .btn {
-                padding: 10px;
+        /* ── Print ── */
+        @media print {
+            :root { color-scheme: light; }
+            body { background: #ffffff; color: #111111; font-size: 11pt; }
+            nav, .cv-toolbar, footer { display: none !important; }
+            main { max-width: none; margin: 0; padding: 0; }
+            .cv-sheet {
+                padding: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                backdrop-filter: none;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Ruijie Sun</a>
-            <div class="nav-links">
-                <a href="resume.pdf" target="_blank" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                    </svg>
-                    <span>Download PDF</span>
-                </a>
-                <a href="index.html" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-                    </svg>
-                    <span>Back</span>
-                </a>
-                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-                    <svg class="sun-icon" viewBox="0 0 24 24">
-                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                    </svg>
-                </button>
-            </div>
+
+<nav>
+    <div class="inner glass" data-filter="nav-refraction">
+        <a class="name" href="index.html">Ruijie Sun</a>
+        <div class="links">
+            <a href="index.html" data-zh="主页">Home</a>
+            <a href="cv.html" aria-current="page" data-zh="简历">CV</a>
+            <a href="https://github.com/iskjc" target="_blank">GitHub</a>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="main">
-        <div class="header">
-            <h1>Curriculum Vitae</h1>
-            <p>My academic and professional journey</p>
+        <div class="nav-switches">
+            <button id="theme-switch" class="glass-switch theme-switch" type="button" role="switch"
+                    aria-label="Dark mode" data-zh-aria-label="深色模式" aria-checked="false"
+                    title="Switch light or dark mode" data-zh-title="切换浅色或深色模式">
+                <svg class="theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                </svg>
+                <svg class="theme-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+            <button id="language-switch" class="glass-switch language-switch" type="button" role="switch"
+                    aria-label="Simplified Chinese" data-zh-aria-label="简体中文" aria-checked="false"
+                    title="Switch language" data-zh-title="切换语言">
+                <span class="language-en" aria-hidden="true">EN</span>
+                <span class="language-zh" aria-hidden="true">中文</span>
+            </button>
         </div>
+    </div>
+</nav>
 
-        <div class="cv-container">
-            <div class="cv-view">
-                <img src="resume-1.png" alt="Ruijie Sun's Resume">
-            </div>
-            <div class="download-section">
-                <a href="resume.pdf" target="_blank" class="download-btn">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                    </svg>
-                    Download PDF Version
-                </a>
-            </div>
+<main>
+    <div class="cv-toolbar">
+        <p class="cv-toolbar-label" data-zh="个人简历">Curriculum Vitae</p>
+        <div class="cv-actions">
+            <button class="pill-btn glass" type="button" onclick="window.print()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span data-zh="打印 / 导出">Print</span>
+            </button>
+            <a class="pill-btn glass" href="resume.pdf" target="_blank">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/>
+                </svg>
+                <span data-zh="下载 PDF">Download PDF</span>
+            </a>
         </div>
-    </main>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2024 Ruijie Sun · <a href="index.html">Back to Home</a></p>
-    </footer>
+    <article class="cv-sheet glass" data-filter="cv-refraction">
+        <header class="cv-header">
+            <h1>Ruijie Sun</h1>
+            <p class="cv-subtitle" data-zh="计算机科学与技术工学学士在读 · 上海大学（2028 届）">B.Eng. Student in Computer Science &amp; Technology · Shanghai University (Class of 2028)</p>
+            <div class="cv-contacts">
+                <a href="mailto:iskjcsun@gmail.com">iskjcsun@gmail.com</a>
+                <a href="https://github.com/iskjc" target="_blank">github.com/iskjc</a>
+                <a href="index.html" data-zh="个人主页">Homepage</a>
+            </div>
+        </header>
 
-    <script>
-        // Theme Toggle
-        function toggleTheme() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            
-            if (currentTheme === 'dark') {
-                html.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-            } else if (currentTheme === 'light') {
-                html.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                html.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
-                localStorage.setItem('theme', prefersDark ? 'light' : 'dark');
+        <section class="cv-section">
+            <h2 data-zh="教育经历">Education</h2>
+
+            <div class="cv-entry">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title" data-zh="上海大学">Shanghai University</h3>
+                    <span class="cv-entry-date" data-zh="2024 年 9 月 – 至今">Sep 2024 – Present</span>
+                </div>
+                <div class="cv-entry-sub">
+                    <span data-zh="计算机科学与技术 · 工学学士">B.Eng. in Computer Science and Technology</span>
+                    <span class="cv-entry-location" data-zh="中国上海">Shanghai, China</span>
+                </div>
+                <ul class="cv-list">
+                    <li>GPA: 3.5 / 4.0</li>
+                    <li data-zh="相关课程：数据结构、线性代数、概率论与数理统计、机器学习、神经网络">Relevant Coursework: Data Structures, Linear Algebra, Probability and Statistics, Machine Learning, Neural Networks</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title" data-zh="多伦多大学">University of Toronto</h3>
+                    <span class="cv-entry-date" data-zh="2026 年 9 月 – 2026 年 12 月">Sep 2026 – Dec 2026</span>
+                </div>
+                <div class="cv-entry-sub">
+                    <span data-zh="计算机科学交换生">Exchange Student in Computer Science</span>
+                    <span class="cv-entry-location" data-zh="加拿大多伦多">Toronto, Canada</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cv-section">
+            <h2 data-zh="科研经历">Research Experience</h2>
+
+            <div class="cv-entry">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">M Lab / Hanzhang Wang</h3>
+                    <span class="cv-entry-date" data-zh="2025 年 9 月 – 至今">Sep 2025 – Present</span>
+                </div>
+                <div class="cv-entry-sub">
+                    <span data-zh="本科生研究员">Undergraduate Researcher</span>
+                    <span class="cv-entry-location" data-zh="中国上海">Shanghai, China</span>
+                </div>
+                <ul class="cv-list">
+                    <li data-zh="从事 AI 安全、多模态对齐与表征学习方向的研究。">Working on AI Safety, multimodal alignment, and representation learning.</li>
+                    <li data-zh="构建并分析多模态模型的安全机制。">Built and analyzed safety mechanisms for multimodal models.</li>
+                    <li data-zh="开展实验并分析模型失效案例。">Conducted experiments and analyzed failure cases.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section">
+            <h2 data-zh="项目经历">Projects</h2>
+
+            <div class="cv-entry">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">LazyVLM</h3>
+                    <span class="cv-entry-date" data-zh="视觉语言模型早退推理">Early-Exit Inference for VLMs</span>
+                </div>
+                <div class="cv-entry-sub">
+                    <span class="cv-entry-links">
+                        <a href="https://iskjc.github.io/LazyVLM/" target="_blank"><span data-zh="项目主页">Project Page</span> <span aria-hidden="true">↗</span></a>
+                        <span aria-hidden="true">·</span>
+                        <a href="https://github.com/iskjc/LazyVLM" target="_blank"><span>GitHub</span> <span aria-hidden="true">↗</span></a>
+                    </span>
+                </div>
+                <ul class="cv-list">
+                    <li data-zh="冻结视觉语言模型主干，在中间层训练带四头视觉交叉注意力的残差瓶颈退出头。">Froze the VLM backbone and trained residual bottleneck exit heads with four-head visual cross-attention at intermediate layers.</li>
+                    <li data-zh="仅当停止梯度的退出分数与同层文本和池化视觉状态的余弦相似度均达到阈值时，才提前执行词表投影。">Triggered early vocabulary projection only when both the detached halt score and text–visual cosine similarity met their thresholds.</li>
+                    <li data-zh="在 Gemma-4-E2B-it 上将 POPE 解码器 FLOPs 降低 64.0%（准确率提高 4.6 个百分点），MMBench 与 GQA 分别降低 42.5% 与 49.6%；在 LLaVA-1.5-7B 上实现 POPE 端到端 2.03 倍加速（准确率提高 2.3 个百分点）。">Reduced decoder FLOPs on Gemma-4-E2B-it by 64.0% on POPE (+4.6 pp accuracy), 42.5% on MMBench, and 49.6% on GQA; achieved 2.03× end-to-end speedup on LLaVA-1.5-7B (POPE, +2.3 pp).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section">
+            <h2 data-zh="技能与方向">Skills</h2>
+
+            <dl class="skills-dl">
+                <dt data-zh="编程语言">Languages</dt>
+                <dd>Python, C/C++, SQL, Bash</dd>
+
+                <dt data-zh="框架与库">Frameworks</dt>
+                <dd>PyTorch, vLLM, Hugging Face, NumPy, OpenAI API &amp; SDK</dd>
+
+                <dt data-zh="工具与环境">Tools</dt>
+                <dd>Git, Linux, Docker, PostgreSQL, Anaconda</dd>
+
+                <dt data-zh="研究方向">Areas</dt>
+                <dd data-zh="视觉语言模型、强化学习（PPO / GRPO）、大模型智能体、AI 安全">Visual-Language Models, Reinforcement Learning (PPO / GRPO), LLM Agents, AI Safety</dd>
+            </dl>
+        </section>
+    </article>
+</main>
+
+<footer data-zh="Ruijie Sun · 上海大学 · 更新于 2026 年 12 月">
+    Ruijie Sun &nbsp;·&nbsp; Shanghai University &nbsp;·&nbsp; Last updated Dec 2026
+</footer>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+        <filter id="nav-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="cv-refraction" filterUnits="objectBoundingBox"
+                x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+<script>
+    const themeSwitch = document.querySelector("#theme-switch");
+    const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function currentTheme() {
+        return document.documentElement.dataset.theme ?? (systemColorScheme.matches ? "dark" : "light");
+    }
+
+    function updateThemeSwitch() {
+        themeSwitch.setAttribute("aria-checked", String(currentTheme() === "dark"));
+    }
+
+    themeSwitch.addEventListener("click", () => {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        updateThemeSwitch();
+        try { localStorage.setItem("theme", theme); } catch {}
+    });
+    systemColorScheme.addEventListener("change", updateThemeSwitch);
+    updateThemeSwitch();
+
+    if (navigator.userAgentData && CSS.supports("backdrop-filter", "url(#nav-refraction)")) {
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        const observer = new ResizeObserver(entries => {
+            for (const { target } of entries) {
+                const width = canvas.width = target.offsetWidth;
+                const height = canvas.height = target.offsetHeight;
+                const radius = Math.min(parseFloat(getComputedStyle(target).borderTopLeftRadius), height / 2);
+                const rim = 15;
+                const image = context.createImageData(width, height);
+                const pixels = image.data;
+
+                for (let y = 0; y < height; y++) {
+                    const dy = y + 0.5 - height / 2;
+                    for (let x = 0; x < width; x++) {
+                        const dx = x + 0.5 - width / 2;
+                        const edgeX = Math.max(0, Math.abs(dx) - (width / 2 - radius));
+                        const edgeY = Math.max(0, Math.abs(dy) - (height / 2 - radius));
+                        const distance = Math.hypot(edgeX, edgeY);
+                        const inset = radius - distance;
+                        const bend = inset < rim ? Math.min(1, 1 - inset / rim) ** 2 : 0;
+                        const offset = (y * width + x) * 4;
+                        pixels[offset] = bend ? 128 - 100 * bend * Math.sign(dx) * edgeX / distance : 128;
+                        pixels[offset + 1] = bend ? 128 - 100 * bend * Math.sign(dy) * edgeY / distance : 128;
+                        pixels[offset + 3] = 255;
+                    }
+                }
+
+                context.putImageData(image, 0, 0);
+                const filter = document.getElementById(target.dataset.filter);
+                const map = filter.querySelector("feImage");
+                map.setAttribute("width", width);
+                map.setAttribute("height", height);
+                map.setAttribute("href", canvas.toDataURL());
+                target.style.setProperty("--refraction", `url(#${filter.id})`);
             }
-        }
+        });
 
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-        }
-    </script>
+        document.querySelectorAll("[data-filter]").forEach(element => observer.observe(element));
+    }
+</script>
+
 </body>
 </html>

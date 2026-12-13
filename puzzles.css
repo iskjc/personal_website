@@ -270,21 +270,6 @@ body:has(.puzzle-dialog[open]) { overflow: hidden; }
     .puzzle-story { padding: 13px; }
 }
 
-.home-interactions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 42px;
-}
-
-.home-interactions .puzzle-launch { margin: 0; }
-
-.ruijie-launch-photo {
-    flex: 0 0 32px;
-    border-radius: 11px;
-    object-fit: cover;
-}
-
 .ruijie-starters {
     display: flex;
     flex-wrap: wrap;
@@ -306,7 +291,3 @@ body:has(.puzzle-dialog[open]) { overflow: hidden; }
 .ruijie-starters button:hover:enabled { background-color: var(--glass-hover); }
 
 #ruijie-messages .puzzle-message { white-space: pre-wrap; }
-
-@media (max-width: 640px) {
-    .home-interactions { grid-template-columns: 1fr; }
-}
