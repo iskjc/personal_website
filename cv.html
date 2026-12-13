@@ -600,7 +600,7 @@
                 <ul class="cv-list">
                     <li data-zh="冻结视觉语言模型主干，在中间层训练带四头视觉交叉注意力的残差瓶颈退出头。">Froze the VLM backbone and trained residual bottleneck exit heads with four-head visual cross-attention at intermediate layers.</li>
                     <li data-zh="仅当停止梯度的退出分数与同层文本和池化视觉状态的余弦相似度均达到阈值时，才提前执行词表投影。">Triggered early vocabulary projection only when both the detached halt score and text–visual cosine similarity met their thresholds.</li>
-                    <li data-zh="在 Gemma-4-E2B-it 上将 POPE 解码器 FLOPs 降低 64.0%（准确率提高 4.6 个百分点），MMBench 与 GQA 分别降低 42.5% 与 49.6%；在 LLaVA-1.5-7B 上实现 POPE 端到端 2.03 倍加速（准确率提高 2.3 个百分点）。">Reduced decoder FLOPs on Gemma-4-E2B-it by 64.0% on POPE (+4.6 pp accuracy), 42.5% on MMBench, and 49.6% on GQA; achieved 2.03× end-to-end speedup on LLaVA-1.5-7B (POPE, +2.3 pp).</li>
+                    <li data-zh="在 Gemma-4-E2B-it 上将 POPE 解码器 FLOPs 降低 64.0%（准确率提高 4.6 个百分点），MMBench 与 GQA 分别降低 42.5% 与 49.6%；在 LLaVA-1.5-7B 上实现 POPE 端到端 2.03 倍加速（+2.3 个百分点）；在 Qwen3.5-9B 上将 POPE 解码器 FLOPs 降低 35.6%（端到端 1.43 倍加速，+0.5 个百分点）。">Reduced decoder FLOPs on Gemma-4-E2B-it by 64.0% on POPE (+4.6 pp), 42.5% on MMBench, and 49.6% on GQA; achieved 2.03× E2E speedup on LLaVA-1.5-7B (POPE, +2.3 pp) and 35.6% fewer decoder FLOPs (1.43× E2E speedup, +0.5 pp) on Qwen3.5-9B (POPE).</li>
                 </ul>
             </div>
         </section>
