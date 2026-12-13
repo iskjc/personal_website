@@ -12,10 +12,10 @@
             }
         } catch {}
     </script>
-    <link rel="stylesheet" href="puzzles.css">
+    <link rel="stylesheet" href="puzzles.css?v=2">
     <script src="site-language.js" defer></script>
     <script src="puzzles.js?v=2" defer></script>
-    <script src="ask-ruijie.js?v=3" defer></script>
+    <script src="ask-ruijie.js?v=4" defer></script>
 
     <style>
         :root {
@@ -330,6 +330,12 @@
             letter-spacing: -.045em;
         }
 
+        .project-item .project-subtitle {
+            margin: -6px 0 12px;
+            color: var(--muted);
+            font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+
         .project-points {
             margin: 0;
             padding-inline-start: 1.1em;
@@ -613,7 +619,8 @@
         <article class="project-item">
             <div class="project-lead">
                 <div>
-                    <h3>LazyVLM</h3>
+                    <h3>DVP</h3>
+                    <p class="project-subtitle" data-zh="视觉语言模型延迟词表投影">Deferred Vocabulary Projection for VLMs</p>
                     <ul class="project-points">
                         <li data-zh="冻结视觉语言模型主干，在中间层训练带四头视觉交叉注意力的残差瓶颈退出头。">We freeze the VLM backbone and train residual bottleneck exit heads with four-head visual cross-attention at intermediate layers.</li>
                         <li data-zh="只有停止梯度的退出分数和同层文本与池化视觉状态的余弦相似度均达到阈值，模型才提前执行词表投影。">An exit head projects to the vocabulary only when both its detached halt score and the cosine similarity between text and pooled visual states meet their thresholds.</li>
@@ -649,10 +656,10 @@
                 <p class="project-note" data-zh="以上为选定配置与全层推理的对比。准确率变化以百分点计。">Selected settings compared with full-depth inference. Accuracy changes are in percentage points (pp).</p>
             </details>
             <div class="project-links">
-                <a class="project-link glass" href="https://iskjc.github.io/LazyVLM/" target="_blank">
-                    <span data-zh="LazyVLM 项目主页">LazyVLM project page</span> <span aria-hidden="true">↗</span>
+                <a class="project-link glass" href="https://iskjc.github.io/DVP/" target="_blank">
+                    <span data-zh="DVP 项目主页">DVP project page</span> <span aria-hidden="true">↗</span>
                 </a>
-                <a class="project-link glass" href="https://github.com/iskjc/LazyVLM" target="_blank">
+                <a class="project-link glass" href="https://github.com/iskjc/DVP" target="_blank">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3-.405c1.02.005 2.045.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.29 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
